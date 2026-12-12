@@ -38,7 +38,10 @@
 | SHA-1 | `f476a81089a10f9d5393aa8c2f8bbccdb87f7d3c` | `f476a81089a10f9d5393aa8c2f8bbccdb87f7d3c` | **Coincide** |
 | SHA-256 | `66d6ee7a61ea7a986e8f6bb54b9986f79d95b5a0278bef86678ed42ace320d9b` | `66d6ee7a61ea7a986e8f6bb54b9986f79d95b5a0278bef86678ed42ace320d96` | No coincide: solo el último carácter (b frente a 6) |
 
-  Captura: [`p1-hash-maestra-lmg.png`](../capturas/luismi/p1-hash-maestra-lmg.png) (SHA-1 en verde, MD5 y SHA-256 en rojo).
+  Captura: `p1-hash-maestra-lmg.png` (SHA-1 en verde, MD5 y SHA-256 en rojo).
+
+  ![p1-hash-maestra-lmg.png](../capturas/luismi/p1-hash-maestra-lmg.png)
+
 - **Análisis y decisión (registrada con su hora en el transcript):** la imagen es íntegra y lo que falla son dos erratas en la anotación de Alan:
   1. El SHA-1 coincide exactamente. Si la imagen hubiera cambiado en un solo bit, el SHA-1 sería otro completamente distinto.
   2. Por el efecto avalancha, una imagen alterada no da un MD5 con 31 de 32 caracteres iguales ni un SHA-256 con 63 de 64.
@@ -47,17 +50,32 @@
   A partir de aquí la referencia son los tres hashes **calculados**. Recomendación: que InnovaTech confirme con Alan los valores originales. Para poder seguir, el bloque de copia se desbloqueó con `$global:todoOK = $true` tras escribir la línea DECISION en el transcript.
 - **Maestra en solo lectura:** `IsReadOnly = True`.
 - **16:38:33 a 16:59:12 · Copia de trabajo** a `D:\P03\trabajo\traidor-trabajo-LuisMiguelGomila.img`.
-- **16:59:12 a 17:22:58 · Hashes de la copia:** MD5 `dfdfba2231e3fa409676b1b737474288`, SHA-1 `f476a81089a10f9d5393aa8c2f8bbccdb87f7d3c`, SHA-256 `66d6ee7a61ea7a986e8f6bb54b9986f79d95b5a0278bef86678ed42ace320d9b` -> los tres coinciden con la maestra ("COPIA DE TRABAJO IDENTICA A LA MAESTRA"). Captura: [`p0-hash-copia-lmg.png`](../capturas/luismi/p0-hash-copia-lmg.png).
+- **16:59:12 a 17:22:58 · Hashes de la copia:** MD5 `dfdfba2231e3fa409676b1b737474288`, SHA-1 `f476a81089a10f9d5393aa8c2f8bbccdb87f7d3c`, SHA-256 `66d6ee7a61ea7a986e8f6bb54b9986f79d95b5a0278bef86678ed42ace320d9b` -> los tres coinciden con la maestra ("COPIA DE TRABAJO IDENTICA A LA MAESTRA"). Captura: `p0-hash-copia-lmg.png`.
+
+  ![p0-hash-copia-lmg.png](../capturas/luismi/p0-hash-copia-lmg.png)
+
 - **Entrega al resto del grupo (función de custodio):** la imagen verificada se pasó a los demás integrantes como copia idéntica a la maestra (MD5 `dfdfba2231e3fa409676b1b737474288`, SHA-1 `f476a81089a10f9d5393aa8c2f8bbccdb87f7d3c`, SHA-256 `66d6ee7a61ea7a986e8f6bb54b9986f79d95b5a0278bef86678ed42ace320d9b`). La maestra no sale de `D:\P03\maestra\` y no se abre. Cada integrante hace a partir de ella su propia copia de trabajo, comprueba que sus hashes coinciden con estos tres (no con los de Alan) y me pasa su línea para el registro de custodia: quién la hizo, cuándo, a quién se asigna y su hash.
 - **Línea para el registro de custodia:** copia de trabajo hecha por Luis Miguel Gomila Domínguez el 04/12/2026 de 16:38:33 a 16:59:12 (+01:00), asignada a Luis Miguel Gomila Domínguez, fichero `traidor-trabajo-LuisMiguelGomila.img`, hashes anteriores. Coincide con la maestra. Observación: los hashes de Alan tienen erratas en MD5 y SHA-256.
 
 ## 0.1 Preparación de Autopsy
 
-- Versión: Autopsy 4.23.1 (Help -> About). Captura: [`p0-autopsy-version-lmg.png`](../capturas/luismi/p0-autopsy-version-lmg.png).
+- Versión: Autopsy 4.23.1 (Help -> About). Captura: `p0-autopsy-version-lmg.png`.
+
+  ![p0-autopsy-version-lmg.png](../capturas/luismi/p0-autopsy-version-lmg.png)
+
 - Caso creado: `AFI-LuisMiguelGomila-P03`, Single-User, en `D:\P03\autopsy`.
-- **Tools -> Options -> View:** "Use another time zone: (GMT+1:00) Europe/Madrid", para que todas las horas salgan en la zona del equipo y no en la de mi ordenador. Captura: [`p0-autopsy-opciones-zona-lmg.png`](../capturas/luismi/p0-autopsy-opciones-zona-lmg.png).
-- **Fuente añadida:** Disk Image -> mi copia de trabajo, zona horaria (GMT+1:00) Europe/Madrid y los tres hashes rellenos, para que el módulo Data Source Integrity los compruebe. Captura: [`p0-autopsy-fuente-lmg.png`](../capturas/luismi/p0-autopsy-fuente-lmg.png).
-- **Módulos de ingesta activados y por qué** (captura [`p0-autopsy-modulos-lmg.png`](../capturas/luismi/p0-autopsy-modulos-lmg.png)):
+- **Tools -> Options -> View:** "Use another time zone: (GMT+1:00) Europe/Madrid", para que todas las horas salgan en la zona del equipo y no en la de mi ordenador. Captura: `p0-autopsy-opciones-zona-lmg.png`.
+
+  ![p0-autopsy-opciones-zona-lmg.png](../capturas/luismi/p0-autopsy-opciones-zona-lmg.png)
+
+- **Fuente añadida:** Disk Image -> mi copia de trabajo, zona horaria (GMT+1:00) Europe/Madrid y los tres hashes rellenos, para que el módulo Data Source Integrity los compruebe. Captura: `p0-autopsy-fuente-lmg.png`.
+
+  ![p0-autopsy-fuente-lmg.png](../capturas/luismi/p0-autopsy-fuente-lmg.png)
+
+- **Módulos de ingesta activados y por qué** (captura `p0-autopsy-modulos-lmg.png`):
+
+  ![p0-autopsy-modulos-lmg.png](../capturas/luismi/p0-autopsy-modulos-lmg.png)
+
 
 | Módulo | Para qué lo necesito |
 |---|---|
@@ -72,14 +90,25 @@
 | Data Source Integrity | Segunda comprobación del hash de la copia dentro de Autopsy (P1) |
 
 - El resto de módulos se dejaron sin activar porque no responden a ninguna pregunta del encargo y alargan la ingesta (por ejemplo, reconocimiento de imágenes o análisis de dispositivos móviles).
-- **Ingesta:** del 04/12/2026 18:02:14 al 06/12/2026 09:34:15, estado Completed (Data Sources Summary -> Ingest History). La hora de inicio cuadra con mi reloj, así que Autopsy muestra las horas en CET. Capturas: [`p0-autopsy-ingesta-fin-lmg.png`](../capturas/luismi/p0-autopsy-ingesta-fin-lmg.png) y [`p0-ingesta-hora-fin-lmg.png`](../capturas/luismi/p0-ingesta-hora-fin-lmg.png).
+- **Ingesta:** del 04/12/2026 18:02:14 al 06/12/2026 09:34:15, estado Completed (Data Sources Summary -> Ingest History). La hora de inicio cuadra con mi reloj, así que Autopsy muestra las horas en CET. Capturas: `p0-autopsy-ingesta-fin-lmg.png` y `p0-ingesta-hora-fin-lmg.png`.
+
+  ![p0-autopsy-ingesta-fin-lmg.png](../capturas/luismi/p0-autopsy-ingesta-fin-lmg.png)
+
+  ![p0-ingesta-hora-fin-lmg.png](../capturas/luismi/p0-ingesta-hora-fin-lmg.png)
+
 - Data Sources Summary: tipo "OS Drive (Windows 10 Pro Education N)", 1.183.006 ficheros y 236.558 artefactos. La partición de Windows es `vol_vol3`.
 
 ## 0.2 Zona horaria del equipo
 
 - Artefacto: hive SYSTEM, `/img_traidor-trabajo-LuisMiguelGomila.img/vol_vol3/Windows/System32/config/SYSTEM`. Herramienta: visor de registro de Autopsy 4.23.1 (pestaña Application).
-- `SYSTEM\Select\Current = 0x1` -> el ControlSet activo es **ControlSet001**. Captura: [`p0-registro-valor-select-lmg.png`](../capturas/luismi/p0-registro-valor-select-lmg.png).
-- `SYSTEM\ControlSet001\Control\TimeZoneInformation` (clave modificada 2023-02-20 18:27:25 UTC): TimeZoneKeyName = **Romance Standard Time**, Bias = -60, ActiveTimeBias = -60, DaylightBias = -60, DynamicDaylightTimeDisabled = 0. Paso a horario de verano el último domingo de marzo a las 02:00 y a invierno el último domingo de octubre a las 03:00. Captura: [`p0-registro-zona-horaria-lmg.png`](../capturas/luismi/p0-registro-zona-horaria-lmg.png).
+- `SYSTEM\Select\Current = 0x1` -> el ControlSet activo es **ControlSet001**. Captura: `p0-registro-valor-select-lmg.png`.
+
+  ![p0-registro-valor-select-lmg.png](../capturas/luismi/p0-registro-valor-select-lmg.png)
+
+- `SYSTEM\ControlSet001\Control\TimeZoneInformation` (clave modificada 2023-02-20 18:27:25 UTC): TimeZoneKeyName = **Romance Standard Time**, Bias = -60, ActiveTimeBias = -60, DaylightBias = -60, DynamicDaylightTimeDisabled = 0. Paso a horario de verano el último domingo de marzo a las 02:00 y a invierno el último domingo de octubre a las 03:00. Captura: `p0-registro-zona-horaria-lmg.png`.
+
+  ![p0-registro-zona-horaria-lmg.png](../capturas/luismi/p0-registro-zona-horaria-lmg.png)
+
 - Conclusión: el equipo está en **Europe/Madrid, CET (UTC+1)**, con CEST (UTC+2) en verano. Todos los hechos del caso son de febrero de 2023, así que van en CET. Propuesta al grupo: trabajar en Europe/Madrid indicando siempre CET/CEST.
 - **Aviso importante (descubierto el 11/12 a las 21:21, ver P4):** Autopsy 4.23.1 muestra las horas de **Shell Bags en UTC aunque las etiqueta como CET**. A esas horas hay que sumarles 1 h. El resto de artefactos sí salen bien en CET.
 
@@ -98,7 +127,14 @@
 - **Qué salió:** el SHA-1 coincide con el de Alan. El MD5 y el SHA-256 difieren en un único carácter cada uno. La copia es idéntica a la maestra.
 - **Segunda fuente:** Data Source Integrity de Autopsy confirma la copia con los hashes calculados.
 - **Conclusión:** **la imagen es íntegra.** Las dos diferencias son erratas de transcripción en los hashes que anotó Alan (MD5: 8/0; SHA-256: b/6), no una alteración de la imagen. La referencia de la custodia son los hashes calculados. Hay que pedir a Alan que confirme sus valores.
-- **Capturas:** [`p1-hash-maestra-lmg.png`](../capturas/luismi/p1-hash-maestra-lmg.png), [`p0-hash-copia-lmg.png`](../capturas/luismi/p0-hash-copia-lmg.png), [`p1-autopsy-integridad-lmg.png`](../capturas/luismi/p1-autopsy-integridad-lmg.png).
+- **Capturas:** `p1-hash-maestra-lmg.png`, `p0-hash-copia-lmg.png`, `p1-autopsy-integridad-lmg.png`.
+
+  ![p1-hash-maestra-lmg.png](../capturas/luismi/p1-hash-maestra-lmg.png)
+
+  ![p0-hash-copia-lmg.png](../capturas/luismi/p0-hash-copia-lmg.png)
+
+  ![p1-autopsy-integridad-lmg.png](../capturas/luismi/p1-autopsy-integridad-lmg.png)
+
 - **Errores o callejones:** el error de ruta de las 16:10 (sección 0).
 
 ## P2 · Usuario de Richard y último inicio de sesión
@@ -108,19 +144,39 @@
 - **Herramientas:** Autopsy 4.23.1 y Registry Explorer 2026.10.2 (solo para la SAM).
 - **Qué hice (11/12/2026):**
   - **19:19 · Callejón sin salida:** busqué "Operating System User Account" dentro de Data Artifacts, pero en Autopsy 4.23.1 no existe. Las cuentas están en el nodo **OS Accounts**.
-  - **19:28 · OS Accounts** (9 cuentas, exportado a CSV). La cuenta de Richard es **`richard`**, SID `S-1-5-21-1553725313-1940681398-2383738127-1001` (RID 1001), carpeta personal `C:/Users/Richard`. Hay otra cuenta sin nombre del mismo equipo con RID 1000, que después identifico como `defaultuser0`. Autopsy no muestra la fecha de creación, el último inicio de sesión ni el número de inicios: **por eso hace falta Registry Explorer**. Captura: [`p2-usuario-sam-lmg.png`](../capturas/luismi/p2-usuario-sam-lmg.png).
+  - **19:28 · OS Accounts** (9 cuentas, exportado a CSV). La cuenta de Richard es **`richard`**, SID `S-1-5-21-1553725313-1940681398-2383738127-1001` (RID 1001), carpeta personal `C:/Users/Richard`. Hay otra cuenta sin nombre del mismo equipo con RID 1000, que después identifico como `defaultuser0`. Autopsy no muestra la fecha de creación, el último inicio de sesión ni el número de inicios: **por eso hace falta Registry Explorer**. Captura: `p2-usuario-sam-lmg.png`.
+
+    ![p2-usuario-sam-lmg.png](../capturas/luismi/p2-usuario-sam-lmg.png)
+
   - **19:34 · Exporto desde Autopsy** `SAM`, `SAM.LOG1` y `SAM.LOG2` (`/vol_vol3/Windows/System32/config/`) a `D:\P03\exportado\` para abrirlos en Registry Explorer con los logs de transacciones.
-  - **19:37:36 · SHA-256 de lo exportado:** SAM `a8ac7a03b32c286bac33a8e943a90b599fd2fc08d97f940a13bdcc9dde058795`, SAM.LOG1 `5ce4fcf1bffa9a32d7bca9fd12a329f65ab728702f81024ec94e05eca549f11c`, SAM.LOG2 `1affde2fb716e6aa6991c20f725856f2de4c4c8ca5f6411dc2a4c698ef2e3b99`. Captura: [`p2-sam-exportado-hash-lmg.png`](../capturas/luismi/p2-sam-exportado-hash-lmg.png).
+  - **19:37:36 · SHA-256 de lo exportado:** SAM `a8ac7a03b32c286bac33a8e943a90b599fd2fc08d97f940a13bdcc9dde058795`, SAM.LOG1 `5ce4fcf1bffa9a32d7bca9fd12a329f65ab728702f81024ec94e05eca549f11c`, SAM.LOG2 `1affde2fb716e6aa6991c20f725856f2de4c4c8ca5f6411dc2a4c698ef2e3b99`. Captura: `p2-sam-exportado-hash-lmg.png`.
+
+    ![p2-sam-exportado-hash-lmg.png](../capturas/luismi/p2-sam-exportado-hash-lmg.png)
+
   - **19:48 · Registry Explorer**, `SAM\Domains\Account\Users`. Exporto la tabla a Excel para revisarla con más detalle; el Excel no se sube. Las horas salen en UTC; las paso a CET (+1 h):
     - `richard` (RID 1001): creada el 20/02/2023 a las **19:33:00 CET**; **último inicio de sesión 22/02/2023 14:55:18 CET**; 16 inicios de sesión; 0 inicios fallidos; último cambio de contraseña 20/02 19:33:00; último intento con contraseña incorrecta 20/02 23:54:47; grupo **Administradores**; cuenta habilitada.
     - `defaultuser0` (RID 1000): creada 20/02 19:29:45 CET, 2 inicios, deshabilitada. Es la cuenta temporal que crea la instalación de Windows y explica la cuenta sin nombre de Autopsy.
     - Administrador (500), Invitado (501), DefaultAccount (503) y WDAGUtilityAccount (504): deshabilitadas y con 0 inicios.
     - La columna Reset Data contiene preguntas de seguridad con sus respuestas: es un dato personal ajeno al encargo, no se anota y está difuminado en la captura.
 
-    Captura: [`p2-sam-registry-explorer-lmg.png`](../capturas/luismi/p2-sam-registry-explorer-lmg.png).
-  - **19:56 · Segunda fuente, `NTUSER.DAT`:** `/img_traidor-trabajo-LuisMiguelGomila.img/vol_vol3/Users/Richard/NTUSER.DAT`, 1.310.720 bytes. Modified y Accessed 22/02/2023 22:56:41 CET; Created y Changed 20/02/2023 19:33:01 CET. MD5 `4956416f6dafb7bdeea2a0016a85920e`, SHA-256 `adfac101cc5d7877ea4788c6774c7e6fde747f58bd344f6433c20ee6c29c5202`. El perfil nace a la vez que la cuenta (19:33). Captura: [`p2-ntuser-metadata-lmg.png`](../capturas/luismi/p2-ntuser-metadata-lmg.png).
-  - **20:07 · Corrijo dos capturas:** en [`p2-ntuser-metadata-lmg.png`](../capturas/luismi/p2-ntuser-metadata-lmg.png) había difuminado los hashes por error, y en [`p2-sam-registry-explorer-lmg.png`](../capturas/luismi/p2-sam-registry-explorer-lmg.png) las fechas no se leían bien. Las repito.
-  - **20:07 · Tercera fuente, ProfileList:** hive SOFTWARE -> `Microsoft\Windows NT\CurrentVersion\ProfileList\S-1-5-21-1553725313-1940681398-2383738127-1001` (clave modificada 22/02/2023 21:56:41 UTC). ProfileImagePath = `C:\Users\Richard`. LocalProfileLoadTime (High `0x01d946c5`, Low `0x4c34c0c5`) = 22/02/2023 **14:55:18 CET**. LocalProfileUnloadTime (High `0x01d94708`, Low `0x8b905789`) = 22/02/2023 **22:56:41 CET**. Captura: [`p2-profilelist-lmg.png`](../capturas/luismi/p2-profilelist-lmg.png).
+    Captura: `p2-sam-registry-explorer-lmg.png`.
+
+    ![p2-sam-registry-explorer-lmg.png](../capturas/luismi/p2-sam-registry-explorer-lmg.png)
+
+  - **19:56 · Segunda fuente, `NTUSER.DAT`:** `/img_traidor-trabajo-LuisMiguelGomila.img/vol_vol3/Users/Richard/NTUSER.DAT`, 1.310.720 bytes. Modified y Accessed 22/02/2023 22:56:41 CET; Created y Changed 20/02/2023 19:33:01 CET. MD5 `4956416f6dafb7bdeea2a0016a85920e`, SHA-256 `adfac101cc5d7877ea4788c6774c7e6fde747f58bd344f6433c20ee6c29c5202`. El perfil nace a la vez que la cuenta (19:33). Captura: `p2-ntuser-metadata-lmg.png`.
+
+    ![p2-ntuser-metadata-lmg.png](../capturas/luismi/p2-ntuser-metadata-lmg.png)
+
+  - **20:07 · Corrijo dos capturas:** en `p2-ntuser-metadata-lmg.png` había difuminado los hashes por error, y en `p2-sam-registry-explorer-lmg.png` las fechas no se leían bien. Las repito.
+
+    ![p2-ntuser-metadata-lmg.png](../capturas/luismi/p2-ntuser-metadata-lmg.png)
+
+    ![p2-sam-registry-explorer-lmg.png](../capturas/luismi/p2-sam-registry-explorer-lmg.png)
+
+  - **20:07 · Tercera fuente, ProfileList:** hive SOFTWARE -> `Microsoft\Windows NT\CurrentVersion\ProfileList\S-1-5-21-1553725313-1940681398-2383738127-1001` (clave modificada 22/02/2023 21:56:41 UTC). ProfileImagePath = `C:\Users\Richard`. LocalProfileLoadTime (High `0x01d946c5`, Low `0x4c34c0c5`) = 22/02/2023 **14:55:18 CET**. LocalProfileUnloadTime (High `0x01d94708`, Low `0x8b905789`) = 22/02/2023 **22:56:41 CET**. Captura: `p2-profilelist-lmg.png`.
+
+    ![p2-profilelist-lmg.png](../capturas/luismi/p2-profilelist-lmg.png)
+
 - **Qué salió:** las tres fuentes coinciden.
 - **Conclusión:** Richard usaba la cuenta local **`richard`** (RID 1001, grupo Administradores, perfil `C:\Users\Richard`), creada el 20/02/2023 a las 19:33:00 CET. Su **último inicio de sesión fue el miércoles 22/02/2023 a las 14:55:18 CET** (SAM y LocalProfileLoadTime). Esa sesión se cerró a las 22:56:41 CET (LocalProfileUnloadTime, igual que el Modified de `NTUSER.DAT`).
 - **Errores o callejones:** el nodo inexistente de las 19:19 y las dos capturas repetidas a las 20:07.
@@ -131,9 +187,18 @@
 - **Artefactos:** Operating System Information de Autopsy; hive SOFTWARE (`Microsoft\Windows NT\CurrentVersion`); hive SYSTEM (`ComputerName`).
 - **Herramienta:** Autopsy 4.23.1 (Data Artifacts y visor de registro).
 - **Qué hice (11/12/2026, 20:16):**
-  - **Operating System Information** (fuente: Recent Activity): Name **LADRONERA**, Windows 10 Pro Education N, AMD64, Path `C:\Windows`, Owner Richard. Captura: [`p3-sistema-autopsy-lmg.png`](../capturas/luismi/p3-sistema-autopsy-lmg.png).
-  - **SOFTWARE\Microsoft\Windows NT\CurrentVersion** (`/vol_vol3/Windows/System32/config/SOFTWARE`, clave modificada 22/02/2023 21:58:20 UTC): ProductName Windows 10 Pro Education N; EditionID ProfessionalEducationN; DisplayVersion **22H2**; CurrentBuild 19045; UBR 2604 -> **compilación 10.0.19045.2604**; RegisteredOwner Richard. InstallDate `0x63f3bc29` = 1676917801 (Unix) = **20/02/2023 19:30:01 CET**. La compilación 19045 es menor que 22000, así que es Windows 10 aunque ProductName pudiera confundir. Captura: [`p3-currentversion-registro-lmg.png`](../capturas/luismi/p3-currentversion-registro-lmg.png).
-  - **SYSTEM\ControlSet001\Control\ComputerName\ComputerName** = **LADRONERA** (clave modificada 22/02/2023 14:53:33 CET, al arrancar el equipo). Captura: [`p3-computername-registro-lmg.png`](../capturas/luismi/p3-computername-registro-lmg.png).
+  - **Operating System Information** (fuente: Recent Activity): Name **LADRONERA**, Windows 10 Pro Education N, AMD64, Path `C:\Windows`, Owner Richard. Captura: `p3-sistema-autopsy-lmg.png`.
+
+    ![p3-sistema-autopsy-lmg.png](../capturas/luismi/p3-sistema-autopsy-lmg.png)
+
+  - **SOFTWARE\Microsoft\Windows NT\CurrentVersion** (`/vol_vol3/Windows/System32/config/SOFTWARE`, clave modificada 22/02/2023 21:58:20 UTC): ProductName Windows 10 Pro Education N; EditionID ProfessionalEducationN; DisplayVersion **22H2**; CurrentBuild 19045; UBR 2604 -> **compilación 10.0.19045.2604**; RegisteredOwner Richard. InstallDate `0x63f3bc29` = 1676917801 (Unix) = **20/02/2023 19:30:01 CET**. La compilación 19045 es menor que 22000, así que es Windows 10 aunque ProductName pudiera confundir. Captura: `p3-currentversion-registro-lmg.png`.
+
+    ![p3-currentversion-registro-lmg.png](../capturas/luismi/p3-currentversion-registro-lmg.png)
+
+  - **SYSTEM\ControlSet001\Control\ComputerName\ComputerName** = **LADRONERA** (clave modificada 22/02/2023 14:53:33 CET, al arrancar el equipo). Captura: `p3-computername-registro-lmg.png`.
+
+    ![p3-computername-registro-lmg.png](../capturas/luismi/p3-computername-registro-lmg.png)
+
 - **Segunda fuente:** el registro (SOFTWARE y SYSTEM) confirma lo que Autopsy extrajo en Operating System Information.
 - **Conclusión:** el equipo se llama **LADRONERA** y tiene **Windows 10 Pro Education N, versión 22H2, compilación 10.0.19045.2604, de 64 bits**, instalado el 20/02/2023 a las 19:30:01 CET (unos 3 minutos antes de crearse la cuenta de Richard).
 
@@ -147,27 +212,63 @@
     - **Kingston DataTraveler**, número de serie **002618525C8EF0B0E87D2853**, 22/02/2023 **01:27:42 CET**. Es la memoria USB.
     - ROOT_HUB30 (22/02 22:58:13): es el concentrador raíz USB 3.0, no un almacenamiento.
     - VirtualBox USB Tablet (22/02 22:58:14): el puntero virtual de VirtualBox, no un almacenamiento.
-  - **20:29** · Captura: [`p4-usb-autopsy-lmg.png`](../capturas/luismi/p4-usb-autopsy-lmg.png).
-  - **20:46 · USBSTOR:** `SYSTEM\ControlSet001\Enum\USBSTOR\Disk&Ven_Kingston&Prod_DataTraveler_3.0...\002618525C8EF0B0E87D2853&0` (clave modificada 20/02/2023 20:09:49 UTC = 21:09:49 CET). FriendlyName "Kingston DataTraveler 3.0 USB Device", Service disk. Captura: [`p4-usbstor-registro-lmg.png`](../capturas/luismi/p4-usbstor-registro-lmg.png).
+  - **20:29** · Captura: `p4-usb-autopsy-lmg.png`.
+
+    ![p4-usb-autopsy-lmg.png](../capturas/luismi/p4-usb-autopsy-lmg.png)
+
+  - **20:46 · USBSTOR:** `SYSTEM\ControlSet001\Enum\USBSTOR\Disk&Ven_Kingston&Prod_DataTraveler_3.0...\002618525C8EF0B0E87D2853&0` (clave modificada 20/02/2023 20:09:49 UTC = 21:09:49 CET). FriendlyName "Kingston DataTraveler 3.0 USB Device", Service disk. Captura: `p4-usbstor-registro-lmg.png`.
+
+    ![p4-usbstor-registro-lmg.png](../capturas/luismi/p4-usbstor-registro-lmg.png)
+
   - **20:50 · Properties `{83da6326-97a6-4088-9453-a1923f573b29}`** (FILETIME little-endian, convertido a mano):
     - 0064, primera instalación: `80 39 65 49 67 45 D9 01` = **20/02/2023 21:09:49 CET**.
     - 0065, última instalación: mismo valor.
     - 0066, última conexión: `40 81 30 7A 54 46 D9 01` = **22/02/2023 01:27:42 CET**. Coincide con USB Device Attached.
     - 0067, última desconexión: la clave existe pero **no tiene valor**, así que no consta la desconexión.
 
-    Capturas: [`p4-usb-properties064-lmg.png`](../capturas/luismi/p4-usb-properties064-lmg.png), [`p4-usb-properties065-lmg.png`](../capturas/luismi/p4-usb-properties065-lmg.png), [`p4-usb-properties066-lmg.png`](../capturas/luismi/p4-usb-properties066-lmg.png), [`p4-usb-properties067-lmg.png`](../capturas/luismi/p4-usb-properties067-lmg.png). Las anoté a las 20:54.
-  - **20:59 a 21:02 · MountedDevices** (clave modificada 20/02 20:09:49 UTC, la misma hora que la primera instalación): `\DosDevices\E:` = `_??_USBSTOR#Disk&Ven_Kingston&Prod_DataTraveler_3.0&Rev_#002618525C8EF0B0E87D2853&0#{53f56307-...}` -> **la letra E: es la Kingston**. Es el mismo destino que el volumen `{6ea50e59-b155-11ed-bd23-080027a836fe}`. Captura: [`p4-mounteddevices-lmg.png`](../capturas/luismi/p4-mounteddevices-lmg.png).
+    Capturas: `p4-usb-properties064-lmg.png`, `p4-usb-properties065-lmg.png`, `p4-usb-properties066-lmg.png`, `p4-usb-properties067-lmg.png`. Las anoté a las 20:54.
+
+    ![p4-usb-properties064-lmg.png](../capturas/luismi/p4-usb-properties064-lmg.png)
+
+    ![p4-usb-properties065-lmg.png](../capturas/luismi/p4-usb-properties065-lmg.png)
+
+    ![p4-usb-properties066-lmg.png](../capturas/luismi/p4-usb-properties066-lmg.png)
+
+    ![p4-usb-properties067-lmg.png](../capturas/luismi/p4-usb-properties067-lmg.png)
+
+  - **20:59 a 21:02 · MountedDevices** (clave modificada 20/02 20:09:49 UTC, la misma hora que la primera instalación): `\DosDevices\E:` = `_??_USBSTOR#Disk&Ven_Kingston&Prod_DataTraveler_3.0&Rev_#002618525C8EF0B0E87D2853&0#{53f56307-...}` -> **la letra E: es la Kingston**. Es el mismo destino que el volumen `{6ea50e59-b155-11ed-bd23-080027a836fe}`. Captura: `p4-mounteddevices-lmg.png`.
+
+    ![p4-mounteddevices-lmg.png](../capturas/luismi/p4-mounteddevices-lmg.png)
+
   - **21:07 · Callejón sin salida:** busqué la etiqueta del volumen en `SOFTWARE\Microsoft\Windows Portable Devices`, pero la clave no existe en esta hive.
-  - **21:10 · MountPoints2** (`NTUSER.DAT` de Richard): existe `Explorer\MountPoints2\{6ea50e59-b155-11ed-bd23-080027a836fe}` (clave modificada 22/02 01:27:42 CET, igual que la última conexión) -> **el USB se montó en la sesión de `richard`**. Captura: [`p4-mountpoints2-lmg.png`](../capturas/luismi/p4-mountpoints2-lmg.png).
+  - **21:10 · MountPoints2** (`NTUSER.DAT` de Richard): existe `Explorer\MountPoints2\{6ea50e59-b155-11ed-bd23-080027a836fe}` (clave modificada 22/02 01:27:42 CET, igual que la última conexión) -> **el USB se montó en la sesión de `richard`**. Captura: `p4-mountpoints2-lmg.png`.
+
+    ![p4-mountpoints2-lmg.png](../capturas/luismi/p4-mountpoints2-lmg.png)
+
   - **21:13 a 21:14 · Exporto Recent Documents y Shell Bags** a CSV para revisarlos con calma.
   - **21:21 · LNK de Recent** (`/vol_vol3/Users/Richard/AppData/Roaming/Microsoft/Windows/Recent/`, horas CET del 22/02/2023):
-    - `Mantemento (E).lnk` -> `E:\`. MACB 01:28:06, 394 bytes, MD5 `1877777c8eace58b5682545555c3edf5`, SHA-256 `67b644ead1043ffcb9354cf3be86821ef864917075e4855fa570faff334f6e72`. De aquí sale **la etiqueta del volumen: "Mantemento"**. Captura: [`p4-lnk-mantemento-lmg.png`](../capturas/luismi/p4-lnk-mantemento-lmg.png).
-    - `social-query-model.lnk` (creado 01:05:50), `pom.lnk` -> `E:\social-query-2.0\social-query-2.0\social-query-view\pom.xml` (creado 01:05:50), `social-query-2.0.lnk` (01:06:10), `social-query-controller.lnk` (01:06:30).
-    - `social-query-view.lnk`: Created 01:06:37; Modified, Accessed y Changed 18:06:40; 465 bytes; MD5 `75000d75527c33d37ccf0c8a878d2a1f`; SHA-256 `443c1319e2ad0e5561d16077df544360ac38d86259883ff449da702f8d891111`. Captura: [`p4-lnk-socialqueryview-lmg.png`](../capturas/luismi/p4-lnk-socialqueryview-lmg.png).
-    - `social-query.lnk` -> `E:\social-query.7z`: Created 18:05:58; Modified, Accessed y Changed 18:06:55; 247 bytes; MD5 `9b3257420fda43a595ec620941bed37b`; SHA-256 `1512bd53c3b89946142b17b2458d7e2719333c84358192e9f554f4e2405f6b00`. Captura: [`p4-lnk-socialquery7z-lmg.png`](../capturas/luismi/p4-lnk-socialquery7z-lmg.png).
+    - `Mantemento (E).lnk` -> `E:\`. MACB 01:28:06, 394 bytes, MD5 `1877777c8eace58b5682545555c3edf5`, SHA-256 `67b644ead1043ffcb9354cf3be86821ef864917075e4855fa570faff334f6e72`. De aquí sale **la etiqueta del volumen: "Mantemento"**. Captura: `p4-lnk-mantemento-lmg.png`.
 
-    Vista general: [`p4-recentdocs-usb-lmg.png`](../capturas/luismi/p4-recentdocs-usb-lmg.png).
-  - **21:21 · Shell Bags** (`/vol_vol3/Users/Richard/AppData/Local/Microsoft/Windows/UsrClass.dat`): aparecen `E:\social-query-2.0` y sus subcarpetas `social-query-model`, `social-query-controller` y `social-query-view`. Es un proyecto Maven/Java con capas de modelo, vista y controlador. Captura: [`p4-shellbags-usb-lmg.png`](../capturas/luismi/p4-shellbags-usb-lmg.png).
+      ![p4-lnk-mantemento-lmg.png](../capturas/luismi/p4-lnk-mantemento-lmg.png)
+
+    - `social-query-model.lnk` (creado 01:05:50), `pom.lnk` -> `E:\social-query-2.0\social-query-2.0\social-query-view\pom.xml` (creado 01:05:50), `social-query-2.0.lnk` (01:06:10), `social-query-controller.lnk` (01:06:30).
+    - `social-query-view.lnk`: Created 01:06:37; Modified, Accessed y Changed 18:06:40; 465 bytes; MD5 `75000d75527c33d37ccf0c8a878d2a1f`; SHA-256 `443c1319e2ad0e5561d16077df544360ac38d86259883ff449da702f8d891111`. Captura: `p4-lnk-socialqueryview-lmg.png`.
+
+      ![p4-lnk-socialqueryview-lmg.png](../capturas/luismi/p4-lnk-socialqueryview-lmg.png)
+
+    - `social-query.lnk` -> `E:\social-query.7z`: Created 18:05:58; Modified, Accessed y Changed 18:06:55; 247 bytes; MD5 `9b3257420fda43a595ec620941bed37b`; SHA-256 `1512bd53c3b89946142b17b2458d7e2719333c84358192e9f554f4e2405f6b00`. Captura: `p4-lnk-socialquery7z-lmg.png`.
+
+      ![p4-lnk-socialquery7z-lmg.png](../capturas/luismi/p4-lnk-socialquery7z-lmg.png)
+
+
+    Vista general: `p4-recentdocs-usb-lmg.png`.
+
+    ![p4-recentdocs-usb-lmg.png](../capturas/luismi/p4-recentdocs-usb-lmg.png)
+
+  - **21:21 · Shell Bags** (`/vol_vol3/Users/Richard/AppData/Local/Microsoft/Windows/UsrClass.dat`): aparecen `E:\social-query-2.0` y sus subcarpetas `social-query-model`, `social-query-controller` y `social-query-view`. Es un proyecto Maven/Java con capas de modelo, vista y controlador. Captura: `p4-shellbags-usb-lmg.png`.
+
+    ![p4-shellbags-usb-lmg.png](../capturas/luismi/p4-shellbags-usb-lmg.png)
+
   - **Discrepancia de 1 hora resuelta.** Las Shell Bags daban unas 00:05-00:06 y las LNK unas 01:05-01:06 para las mismas carpetas. Lo comprobé con un dato conocido: la Shell Bag de `C:\Users\Richard` marca la creación a las "18:33:02 CET", pero el perfil y `NTUSER.DAT` se crearon a las 19:33:01 CET reales. Así que **Autopsy muestra las Shell Bags en UTC con la etiqueta CET**. Corregidas (+1 h), la carpeta `E:\social-query-2.0` se creó en el USB a las **01:04:58 CET** y se navegó de 01:05:33 a 01:06:35, igual que las LNK. **Doy más peso a las LNK** (el Created de NTFS del propio .lnk), y la corrección queda confirmada por otro dato: 7-Zip se descargó a las 18:05:19 (Web Downloads) y su carpeta aparece creada a las 18:05:30 tras corregir.
   - **Matiz posterior (12/12, al revisar la P8):** el LNK de `E:\social-query.7z` de las 18:05:58 está en la jump list de 7-Zip (`556353beba95157c`). Prueba que **se abrió** el `.7z` con 7-Zip a esa hora, no que se creara entonces. Además, Google Drive ya decía a las 14:53 que el fichero se había subido ese día (ver P8).
 - **Conclusión:** sí. Richard conectó una memoria **Kingston DataTraveler 3.0**, número de serie **002618525C8EF0B0E87D2853**, etiqueta de volumen **"Mantemento"**, que Windows montó como **E:** en la sesión de `richard`.
@@ -186,9 +287,17 @@
 - **Qué hice (11/12/2026):**
   - **21:27 · Decido el horario laboral:** de lunes a viernes, de 9:00 a 18:00.
   - **21:28 · Exporto Web History (496 filas), Web Downloads y Web Bookmarks.** Los marcadores son los que traen Firefox y Edge por defecto: no aportan nada. Filtro las visitas por fecha y por horario. Las que no tienen que ver con fútbol, rock o películas no se anotan.
-  - **Fútbol en horario laboral, martes 21/02/2023** (Opera): 14:11:19 vídeo de YouTube de fútbol; 14:13:47 búsqueda en Google "barsa"; 14:13:57 noticia del FC Barcelona en marca.com; de 14:16 a 14:26 noticias en sport.es; 14:29:31 búsqueda en YouTube "spider cule" y una lista de entrevistas del Barça **hasta las 17:57:03**. Capturas: [`p5-futbol-21feb-lmg.png`](../capturas/luismi/p5-futbol-21feb-lmg.png) y [`p5-futbol-playlist-21feb-lmg.png`](../capturas/luismi/p5-futbol-playlist-21feb-lmg.png).
+  - **Fútbol en horario laboral, martes 21/02/2023** (Opera): 14:11:19 vídeo de YouTube de fútbol; 14:13:47 búsqueda en Google "barsa"; 14:13:57 noticia del FC Barcelona en marca.com; de 14:16 a 14:26 noticias en sport.es; 14:29:31 búsqueda en YouTube "spider cule" y una lista de entrevistas del Barça **hasta las 17:57:03**. Capturas: `p5-futbol-21feb-lmg.png` y `p5-futbol-playlist-21feb-lmg.png`.
+
+    ![p5-futbol-21feb-lmg.png](../capturas/luismi/p5-futbol-21feb-lmg.png)
+
+    ![p5-futbol-playlist-21feb-lmg.png](../capturas/luismi/p5-futbol-playlist-21feb-lmg.png)
+
   - **Fútbol el miércoles 22/02/2023:** de 17:26 a 17:31, sport.es.
-  - **Rock en horario laboral, miércoles 22/02/2023** (Opera): 15:11:19 búsqueda en YouTube "rock songs"; 15:11:26 "rock playlist"; vídeos de Nirvana y AC/DC; la lista de rock sigue **hasta las 18:00:45**. Captura: [`p5-rock-22feb-lmg.png`](../capturas/luismi/p5-rock-22feb-lmg.png).
+  - **Rock en horario laboral, miércoles 22/02/2023** (Opera): 15:11:19 búsqueda en YouTube "rock songs"; 15:11:26 "rock playlist"; vídeos de Nirvana y AC/DC; la lista de rock sigue **hasta las 18:00:45**. Captura: `p5-rock-22feb-lmg.png`.
+
+    ![p5-rock-22feb-lmg.png](../capturas/luismi/p5-rock-22feb-lmg.png)
+
   - **Película en horario laboral, miércoles 22/02/2023** (Firefox):
     - 15:29:30 búsqueda en Google "trabajo basura español download".
     - 15:29:37 rebeldemule.org, "Trabajo basura (Mike Judge, 1999)".
@@ -196,20 +305,38 @@
     - 15:29:44 new.c.mi.com, "[CUEVANA.HD] Ver Trabajo basura (1999)".
     - De 15:39:28 a 15:41:12, hqq.to (el reproductor de vídeo de cine24h).
 
-    Captura: [`p5-pelicula-web-lmg.png`](../capturas/luismi/p5-pelicula-web-lmg.png), con las filas ajenas difuminadas.
-  - **Descarga de VLC:** `vlc-3.0.18-win64.exe` a `C:\Users\Richard\Downloads` el 22/02 a las **15:34:19** (Edge, Web Downloads). Captura: [`p5-descarga-vlc-lmg.png`](../capturas/luismi/p5-descarga-vlc-lmg.png), con la barra de título cortada a medias pero legible.
+    Captura: `p5-pelicula-web-lmg.png`, con las filas ajenas difuminadas.
+
+    ![p5-pelicula-web-lmg.png](../capturas/luismi/p5-pelicula-web-lmg.png)
+
+  - **Descarga de VLC:** `vlc-3.0.18-win64.exe` a `C:\Users\Richard\Downloads` el 22/02 a las **15:34:19** (Edge, Web Downloads). Captura: `p5-descarga-vlc-lmg.png`, con la barra de título cortada a medias pero legible.
+
+    ![p5-descarga-vlc-lmg.png](../capturas/luismi/p5-descarga-vlc-lmg.png)
+
   - **23:02 · Exporto Run Programs y Videos.** Autopsy dio un error al exportar Run Programs: el CSV solo tiene 1.976 filas de las 2.804 del nodo y le falta el Prefetch. Por eso el Prefetch lo miro directamente en Autopsy.
   - **Prefetch** (`/vol_vol3/Windows/Prefetch/`):
     - `VLC-3.0.18-WIN64.EXE-5EF154D8.pf`: 22/02 **15:34:35**, count 1, desde `\USERS\RICHARD\DOWNLOADS`. Es la instalación, 16 s después de la descarga.
     - `VLC-CACHE-GEN.EXE-4CD0B4D6.pf`: 15:34:54 (forma parte de la instalación).
     - `VLC.EXE-A11F73EE.pf`: **17:24:57**.
 
-    Captura: [`p5-prefetch-vlc-lmg.png`](../capturas/luismi/p5-prefetch-vlc-lmg.png).
+    Captura: `p5-prefetch-vlc-lmg.png`.
+
+    ![p5-prefetch-vlc-lmg.png](../capturas/luismi/p5-prefetch-vlc-lmg.png)
+
   - **BAM** (SYSTEM): el instalador de VLC consta a las 17:24:56 y `vlc.exe` a las 17:25:03. **Diferencia de horas:** el BAM guarda la última ejecución de cada programa y el Prefetch del instalador, con count 1, su única ejecución (15:34:35). Para la instalación doy más peso al Prefetch, y la hora encaja con la descarga de las 15:34:19. Las 17:24-17:25 corresponden a cuando se abrió VLC.
   - **SRUM** (`/vol_vol3/Windows/System32/sru/SRUDB.dat`, 5.111.808 bytes, MD5 `b0bc39e33a450ab1766058e23f285423`, SHA-256 `7e63cc1785da495f3f99355504216605efff648e4e8411c50c2e740abdb0c6d2`, Modified 22/02 22:59:59 CET):
-    - `firefox.exe`, registro del 22/02 a las 15:55:00: **73.729.945 bytes recibidos** y 8.473.576 enviados. Cuadra con el streaming de cine24h/hqq.to de 15:29 a 15:41. Captura: [`p5-srum-firefox-lmg.png`](../capturas/luismi/p5-srum-firefox-lmg.png).
-    - `opera.exe`, registro del 21/02 a las 17:12:00: 399.836.394 bytes recibidos, uno de los registros por hora que van de 15:10 a 19:14 con unos 285-427 MB cada uno. Cuadra con los vídeos de YouTube. Captura: [`p5-srum-opera-lmg.png`](../capturas/luismi/p5-srum-opera-lmg.png).
-  - **Videos (File Types):** solo hay vídeos del sistema y de aplicaciones; ninguno en el perfil de Richard. La película no se descargó, se vio en streaming. Captura: [`p5-videos-sistema-lmg.png`](../capturas/luismi/p5-videos-sistema-lmg.png).
+    - `firefox.exe`, registro del 22/02 a las 15:55:00: **73.729.945 bytes recibidos** y 8.473.576 enviados. Cuadra con el streaming de cine24h/hqq.to de 15:29 a 15:41. Captura: `p5-srum-firefox-lmg.png`.
+
+      ![p5-srum-firefox-lmg.png](../capturas/luismi/p5-srum-firefox-lmg.png)
+
+    - `opera.exe`, registro del 21/02 a las 17:12:00: 399.836.394 bytes recibidos, uno de los registros por hora que van de 15:10 a 19:14 con unos 285-427 MB cada uno. Cuadra con los vídeos de YouTube. Captura: `p5-srum-opera-lmg.png`.
+
+      ![p5-srum-opera-lmg.png](../capturas/luismi/p5-srum-opera-lmg.png)
+
+  - **Videos (File Types):** solo hay vídeos del sistema y de aplicaciones; ninguno en el perfil de Richard. La película no se descargó, se vio en streaming. Captura: `p5-videos-sistema-lmg.png`.
+
+    ![p5-videos-sistema-lmg.png](../capturas/luismi/p5-videos-sistema-lmg.png)
+
   - **23:17** · Capturas hechas.
 - **Fuera de horario** (solo como contexto, no es uso en horario laboral): fútbol el 20/02 de 20:11 a 21:17; heavy metal del 20/02 a las 23:55 al 21/02 a las 02:37; fútbol el 22/02 de 00:19 a 00:28; rock el 22/02 de 01:09 a 01:50.
 - **Segunda fuente:** el SRUM confirma el volumen de datos de Firefox (película) y de Opera (YouTube) en esas horas. El Prefetch y el BAM confirman la instalación y el uso de VLC.
@@ -238,13 +365,25 @@
     - 01:36:33 hoteles en Las Palmas.
 
     Fichero History: 262.144 bytes, MD5 `b761c8a0804c04cbc45b10cb7186be45`, SHA-256 `88c45210c583fcc148ce26f4224c72cb660454831536c1c619da806326257661`, Modified 22/02 22:41:19 CET, Created 20/02 19:42:16 CET.
-  - **23:30** · Capturas: [`p6-vueling-busqueda-lmg.png`](../capturas/luismi/p6-vueling-busqueda-lmg.png), [`p6-edreams-lmg.png`](../capturas/luismi/p6-edreams-lmg.png), [`p6-vueling-pasajero-lmg.png`](../capturas/luismi/p6-vueling-pasajero-lmg.png).
+  - **23:30** · Capturas: `p6-vueling-busqueda-lmg.png`, `p6-edreams-lmg.png`, `p6-vueling-pasajero-lmg.png`.
+
+    ![p6-vueling-busqueda-lmg.png](../capturas/luismi/p6-vueling-busqueda-lmg.png)
+
+    ![p6-edreams-lmg.png](../capturas/luismi/p6-edreams-lmg.png)
+
+    ![p6-vueling-pasajero-lmg.png](../capturas/luismi/p6-vueling-pasajero-lmg.png)
+
   - **23:32 · Keyword Search (Exact Match), exportado a CSV:**
     - "vueling" (291 aciertos) y "Las Palmas" (52): solo artefactos de navegación de Opera (History, caché, cookies, favicons, sesiones) y `pagefile.sys`.
     - "localizador": solo diccionarios y DLL del sistema.
     - **No hay** ningún correo, PDF ni billete con confirmación o localizador (resultado negativo, también relevante).
   - **Segunda fuente: fichero de sesión de Opera** `/vol_vol3/Users/Richard/AppData/Roaming/Opera Software/Opera Stable/Sessions/Tabs_13321547579302362`: 788.692 bytes; Modified, Created y Changed 22/02 14:52:59 CET; Accessed 14:55:46; MD5 `72810162e9c694b43a28e8569c590109`; SHA-256 `ab87ad77c034adf0c9a29e5e9d50c4a08fa698fc34be0bb9059c3b5fd04ef803`. Contiene "Booking.com: Hoteles en Las Palmas de Gran Canaria" y las URL de hotel.vueling.com con `checkin=2023-03-01` e `iata=LPA`: las pestañas del viaje seguían guardadas en la sesión del navegador.
-  - **23:41** · Captura [`p6-opera-tabs-metadata-lmg.png`](../capturas/luismi/p6-opera-tabs-metadata-lmg.png). La captura del texto no dejaba ver el acierto resaltado, así que **la repetí a las 23:50**: [`p6-opera-tabs-laspalmas-lmg.png`](../capturas/luismi/p6-opera-tabs-laspalmas-lmg.png).
+  - **23:41** · Captura `p6-opera-tabs-metadata-lmg.png`. La captura del texto no dejaba ver el acierto resaltado, así que **la repetí a las 23:50**: `p6-opera-tabs-laspalmas-lmg.png`.
+
+    ![p6-opera-tabs-metadata-lmg.png](../capturas/luismi/p6-opera-tabs-metadata-lmg.png)
+
+    ![p6-opera-tabs-laspalmas-lmg.png](../capturas/luismi/p6-opera-tabs-laspalmas-lmg.png)
+
 - **Conclusión:** tenía previsto ir a **Las Palmas de Gran Canaria en avión con Vueling, saliendo de Vigo**. Buscó un vuelo de ida y vuelta VGO -> LPA para el 1/03/2023 para 1 adulto y llegó hasta la pantalla de datos del pasajero. Comparó en eDreams del 11 al 18/03/2023 y miró hoteles en Las Palmas. Fue el miércoles 22/02 entre las 01:32 y las 01:36, fuera de horario. **Límite:** no hay prueba de que completara la reserva (ni confirmación, ni billete, ni localizador).
 
 ## P7 · ¿Navegador no Microsoft que se abriera solo al iniciar sesión?
@@ -258,8 +397,16 @@
     - "OneDrive": no es un navegador.
     - "MicrosoftEdgeAutoLaunch_...": Edge, de Microsoft, así que queda excluido.
 
-    Capturas: [`p7-run-ntuser-lmg.png`](../capturas/luismi/p7-run-ntuser-lmg.png) y [`p7-run-opera-valor-lmg.png`](../capturas/luismi/p7-run-opera-valor-lmg.png) (valor completo).
-  - **23:50 · StartupApproved\Run:** 0 valores (clave modificada 22/02 20:53:59 CET). Ninguna entrada está deshabilitada desde el Administrador de tareas, así que la de Opera está activa. Captura: [`p7-startupapproved-lmg.png`](../capturas/luismi/p7-startupapproved-lmg.png).
+    Capturas: `p7-run-ntuser-lmg.png` y `p7-run-opera-valor-lmg.png` (valor completo).
+
+    ![p7-run-ntuser-lmg.png](../capturas/luismi/p7-run-ntuser-lmg.png)
+
+    ![p7-run-opera-valor-lmg.png](../capturas/luismi/p7-run-opera-valor-lmg.png)
+
+  - **23:50 · StartupApproved\Run:** 0 valores (clave modificada 22/02 20:53:59 CET). Ninguna entrada está deshabilitada desde el Administrador de tareas, así que la de Opera está activa. Captura: `p7-startupapproved-lmg.png`.
+
+    ![p7-startupapproved-lmg.png](../capturas/luismi/p7-startupapproved-lmg.png)
+
   - **23:55 · Uso real (Run Programs y Prefetch, sin captura por decisión mía; queda explicado aquí):**
     - SRUM registra `\Users\Richard\AppData\Local\Programs\Opera\launcher.exe`, el mismo ejecutable de la clave Run, en **cada sesión**: 20/02 a las 21:35 y 21:56; 21/02 a las 00:55 y 15:11; 22/02 a las 00:45, 01:47, 02:50, 14:54 y 15:55 (9 registros).
     - BAM: última ejecución de `opera.exe` el 22/02 a las 22:56:39.
@@ -268,7 +415,10 @@
     - `Session_13321547578074101` = 14:52:58 CET.
 
     **Diferencia de horas:** el sistema ya estaba arrancado hacia las 14:53 (ComputerName escrito a las 14:53:33), pero la SAM da el inicio de sesión a las 14:55:18. Lo anoto como límite: puede haber un inicio anterior en ese arranque que la SAM sobrescribió. Para el último inicio de sesión doy más peso a la SAM y a ProfileList, que coinciden al segundo.
-  - **23:57 · Carpeta de inicio** `/vol_vol3/Users/Richard/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Startup`: solo `desktop.ini`, ningún `.lnk` (resultado negativo: no arranca nada más desde ahí). Captura: [`p7-startup-carpeta-lmg.png`](../capturas/luismi/p7-startup-carpeta-lmg.png).
+  - **23:57 · Carpeta de inicio** `/vol_vol3/Users/Richard/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Startup`: solo `desktop.ini`, ningún `.lnk` (resultado negativo: no arranca nada más desde ahí). Captura: `p7-startup-carpeta-lmg.png`.
+
+    ![p7-startup-carpeta-lmg.png](../capturas/luismi/p7-startup-carpeta-lmg.png)
+
 - **Conclusión:** sí. **Opera** (no es de Microsoft) estaba configurado para abrirse al iniciar sesión mediante el valor **"Opera Stable"** de `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, que apunta a `C:\Users\Richard\AppData\Local\Programs\Opera\launcher.exe`. La clave se escribió el 20/02/2023 a las 20:40:49 CET, tras instalar Opera (descargado a las 19:40:20). No está deshabilitado en StartupApproved. Lo confirman el SRUM, con `launcher.exe` en cada sesión, y el fichero de sesión de Opera creado 31 s después del último inicio de sesión. Edge también arranca solo, pero es de Microsoft y queda fuera de la pregunta.
 
 ## P8 · ¿Envió información de la empresa por correo a la competencia o a terceros?
@@ -294,14 +444,38 @@
   - **00:31 · Callejón:** el "Re: Cambios" de [Gmail]/Enviados sale **sin adjuntos** en Autopsy. **00:32:** la copia del mismo correo en [Gmail]/Todos **sí** muestra los 4 adjuntos.
   - **Buzón Enviados:** `.../[Gmail].sbd/Enviados`, mbox de 147.483 bytes, Modified 22/02 15:26:00 CET, Created 20/02 20:53:13 CET, MD5 `ad91206948c9ad39e4cbd5c8c19101a5`, SHA-256 `fb18f6e21cb45f1f0a22771658ef7505a6e93bd78c4a6591a3c8817b53bb14fe`. El buzón Todos ocupa 721.317 bytes y se modificó el 22/02 a las 15:26:03.
   - **Correos clave (hora de Date Received, CET):**
-    - **Lunes 20/02 20:53:11 · Richard -> Tom, "Sobre lo que hablamos el otro día":** le pide que le suba el sueldo hasta una cifra mínima y que "la operación que acordamos" sea compensada. Cifras difuminadas. Captura: [`p8-correo-negociacion-lmg.png`](../capturas/luismi/p8-correo-negociacion-lmg.png) (00:40).
-    - **Miércoles 22/02 00:58:55 · Richard -> Tom, "Cambios":** "Creo que podemos llegar a un acuerdo. Quizá te pueda enviar una muestra y ya me dices cuánto ofreces. Pero tiene que ser rápido…", y "Tengo que irme de esta empresa cuanto antes". Captura: [`p8-correo-cambios-lmg.png`](../capturas/luismi/p8-correo-cambios-lmg.png) (00:33).
-    - **01:01:19 · Tom -> Richard, "Re: Cambios":** "Sí, tú envía muestra que tendremos todo preparado". Captura: [`p8-correo-tom-envia-muestra-lmg.png`](../capturas/luismi/p8-correo-tom-envia-muestra-lmg.png) (00:50).
-    - **01:06:44 · Richard -> Tom, "Re: Cambios", con 4 adjuntos `pom.xml`:** es la **muestra**. Captura: [`p8-correo-muestra-adjuntos-lmg.png`](../capturas/luismi/p8-correo-muestra-adjuntos-lmg.png) (00:32-00:33).
-    - **01:22:41 · Tom -> Richard, "Re: Cambios":** "Si está completo como parece te podemos pagar hasta 100K. Pero no te podemos hacer una transferencia… **Tendrá que ser con bitcoin.** En cuanto nos pases el enlace con todo el código te hacemos la transferencia." Captura: [`p8-correo-tom-100k-lmg.png`](../capturas/luismi/p8-correo-tom-100k-lmg.png) (00:50).
-    - **15:06:09 · Richard -> Tom, "material":** "Aquí tienes el enlace al material. `https://drive.google.com/file/d/1Uw8umw_mZJdLbXfjBQzeRkeEQqzz-3s0/view?usp=share_link`. **Está protegido por contraseña.** En cuanto me hayas ingresado el dinero, te la doy." Incluye una dirección bitcoin para el cobro (visible en la captura). Captura: [`p8-correo-material-enlace-lmg.png`](../capturas/luismi/p8-correo-material-enlace-lmg.png) (00:35).
-    - **15:08:59 · Tom -> Richard, "Re: material":** "Hecho. Si todo está bien, por favor envía la contraseña". Captura: [`p8-correo-tom-hecho-lmg.png`](../capturas/luismi/p8-correo-tom-hecho-lmg.png) (00:50).
-    - **15:10:23 · Richard -> Tom, "Re: material":** responde a ese mensaje con la contraseña (difuminada en la captura). Captura: [`p8-correo-contrasena-lmg.png`](../capturas/luismi/p8-correo-contrasena-lmg.png) (00:36).
+    - **Lunes 20/02 20:53:11 · Richard -> Tom, "Sobre lo que hablamos el otro día":** le pide que le suba el sueldo hasta una cifra mínima y que "la operación que acordamos" sea compensada. Cifras difuminadas. Captura: `p8-correo-negociacion-lmg.png` (00:40).
+
+      ![p8-correo-negociacion-lmg.png](../capturas/luismi/p8-correo-negociacion-lmg.png)
+
+    - **Miércoles 22/02 00:58:55 · Richard -> Tom, "Cambios":** "Creo que podemos llegar a un acuerdo. Quizá te pueda enviar una muestra y ya me dices cuánto ofreces. Pero tiene que ser rápido…", y "Tengo que irme de esta empresa cuanto antes". Captura: `p8-correo-cambios-lmg.png` (00:33).
+
+      ![p8-correo-cambios-lmg.png](../capturas/luismi/p8-correo-cambios-lmg.png)
+
+    - **01:01:19 · Tom -> Richard, "Re: Cambios":** "Sí, tú envía muestra que tendremos todo preparado". Captura: `p8-correo-tom-envia-muestra-lmg.png` (00:50).
+
+      ![p8-correo-tom-envia-muestra-lmg.png](../capturas/luismi/p8-correo-tom-envia-muestra-lmg.png)
+
+    - **01:06:44 · Richard -> Tom, "Re: Cambios", con 4 adjuntos `pom.xml`:** es la **muestra**. Captura: `p8-correo-muestra-adjuntos-lmg.png` (00:32-00:33).
+
+      ![p8-correo-muestra-adjuntos-lmg.png](../capturas/luismi/p8-correo-muestra-adjuntos-lmg.png)
+
+    - **01:22:41 · Tom -> Richard, "Re: Cambios":** "Si está completo como parece te podemos pagar hasta 100K. Pero no te podemos hacer una transferencia… **Tendrá que ser con bitcoin.** En cuanto nos pases el enlace con todo el código te hacemos la transferencia." Captura: `p8-correo-tom-100k-lmg.png` (00:50).
+
+      ![p8-correo-tom-100k-lmg.png](../capturas/luismi/p8-correo-tom-100k-lmg.png)
+
+    - **15:06:09 · Richard -> Tom, "material":** "Aquí tienes el enlace al material. `https://drive.google.com/file/d/1Uw8umw_mZJdLbXfjBQzeRkeEQqzz-3s0/view?usp=share_link`. **Está protegido por contraseña.** En cuanto me hayas ingresado el dinero, te la doy." Incluye una dirección bitcoin para el cobro (visible en la captura). Captura: `p8-correo-material-enlace-lmg.png` (00:35).
+
+      ![p8-correo-material-enlace-lmg.png](../capturas/luismi/p8-correo-material-enlace-lmg.png)
+
+    - **15:08:59 · Tom -> Richard, "Re: material":** "Hecho. Si todo está bien, por favor envía la contraseña". Captura: `p8-correo-tom-hecho-lmg.png` (00:50).
+
+      ![p8-correo-tom-hecho-lmg.png](../capturas/luismi/p8-correo-tom-hecho-lmg.png)
+
+    - **15:10:23 · Richard -> Tom, "Re: material":** responde a ese mensaje con la contraseña (difuminada en la captura). Captura: `p8-correo-contrasena-lmg.png` (00:36).
+
+      ![p8-correo-contrasena-lmg.png](../capturas/luismi/p8-correo-contrasena-lmg.png)
+
   - **00:44 · Los adjuntos de la muestra.** Exporto desde Autopsy los 4 `pom.xml` adjuntos a "Re: Cambios" (ruta en la imagen: `/img_traidor-trabajo-LuisMiguelGomila.img/vol_vol3/Users/Richard/AppData/Roaming/Thunderbird/Profiles/tvtlv94f.default-release/ImapMail/imap.gmail.com/[Gmail].sbd/Todos/pom.xml`; IDs internos 961002 a 961005), calculo sus hashes y leo su contenido:
 
 | ID Autopsy | Contenido (`artifactId`) | Tamaño | MD5 | SHA-256 |
@@ -312,14 +486,35 @@
 | 961005 | `social-query-view` (capa de vista, empaquetado war) | 905 B | `d174c59f6048dc03480fa600d22f85c4` | `1c38d23eabf463cad9cc88b16bd3cf0a7b053d9503d2b99a6014f181639b10e7` |
 
   Son los descriptores de compilación de los **cuatro módulos del proyecto Social Query**. Con ellos se ve la estructura del producto, sus dependencias y sus versiones (Hibernate, Spring, Tapestry, MySQL).
-  - **01:06 · Comprobación en Autopsy:** File Metadata del POM padre: tipo Derived (fichero extraído del buzón), MIME application/xml, 18.538 bytes, Allocated, **MD5 `282df97f407be26a39b574c1a908c2a4` y SHA-256 `1b1c0b74…dbfb00e33541`, idénticos a los de mi exportación**. Lo que leí es exactamente el adjunto que está en la imagen. Las marcas MACB salen a 0000-00-00 porque es un fichero derivado: la hora válida es la del correo (01:06:44). Captura: [`p8-adjunto-pomxml-metadata-lmg.png`](../capturas/luismi/p8-adjunto-pomxml-metadata-lmg.png). No hago captura del contenido: basta con el hash coincidente y la descripción anterior.
-  - **01:11 · De dónde salieron los adjuntos: `prefs.js`.** Hago una búsqueda puntual con Keyword Search "social-query-2.0" (Exact Match, 75 resultados). En `/vol_vol3/Users/Richard/AppData/Roaming/Thunderbird/Profiles/tvtlv94f.default-release/prefs.js` (Modified y Created 22/02 22:49:56 CET, MD5 `17942904861219d6b95734dbd0839d58`) está la línea `user_pref("mail.compose.attach.dir", "E:\\social-query-2.0\\social-query-2.0\\social-query-view")`: **la última carpeta desde la que Thunderbird adjuntó ficheros está en el USB E:**. El mismo fichero confirma que la identidad configurada es proba1.seguridade@gmail.com / "Richard Eduardo Warner". Captura: [`p8-thunderbird-prefs-usb-lmg.png`](../capturas/luismi/p8-thunderbird-prefs-usb-lmg.png). **Límite de la captura:** muestra la pestaña de la búsqueda ("Keyword search 5 - social-query-2.0"), el texto resaltado y las demás preferencias del perfil (`mail.identity.id1...`, `tvtlv94f.default-release`), pero la fila de `prefs.js` queda fuera de la parte visible de la lista. La ruta del fichero y sus datos (fechas y MD5) están en `RESULTS_socialquery.csv` (SHA-256 en el anexo B), que recoge el mismo acierto en `prefs.js`. Lo cruzo con las LNK de la P4: `pom.lnk` apunta a `E:\...\social-query-view\pom.xml` (01:05:50) y `social-query-view.lnk` se creó a las 01:06:37, 7 s antes de enviar el correo.
+  - **01:06 · Comprobación en Autopsy:** File Metadata del POM padre: tipo Derived (fichero extraído del buzón), MIME application/xml, 18.538 bytes, Allocated, **MD5 `282df97f407be26a39b574c1a908c2a4` y SHA-256 `1b1c0b74…dbfb00e33541`, idénticos a los de mi exportación**. Lo que leí es exactamente el adjunto que está en la imagen. Las marcas MACB salen a 0000-00-00 porque es un fichero derivado: la hora válida es la del correo (01:06:44). Captura: `p8-adjunto-pomxml-metadata-lmg.png`. No hago captura del contenido: basta con el hash coincidente y la descripción anterior.
+
+    ![p8-adjunto-pomxml-metadata-lmg.png](../capturas/luismi/p8-adjunto-pomxml-metadata-lmg.png)
+
+  - **01:11 · De dónde salieron los adjuntos: `prefs.js`.** Hago una búsqueda puntual con Keyword Search "social-query-2.0" (Exact Match, 75 resultados). En `/vol_vol3/Users/Richard/AppData/Roaming/Thunderbird/Profiles/tvtlv94f.default-release/prefs.js` (Modified y Created 22/02 22:49:56 CET, MD5 `17942904861219d6b95734dbd0839d58`) está la línea `user_pref("mail.compose.attach.dir", "E:\\social-query-2.0\\social-query-2.0\\social-query-view")`: **la última carpeta desde la que Thunderbird adjuntó ficheros está en el USB E:**. El mismo fichero confirma que la identidad configurada es proba1.seguridade@gmail.com / "Richard Eduardo Warner". Captura: `p8-thunderbird-prefs-usb-lmg.png`. **Límite de la captura:** muestra la pestaña de la búsqueda ("Keyword search 5 - social-query-2.0"), el texto resaltado y las demás preferencias del perfil (`mail.identity.id1...`, `tvtlv94f.default-release`), pero la fila de `prefs.js` queda fuera de la parte visible de la lista. La ruta del fichero y sus datos (fechas y MD5) están en `RESULTS_socialquery.csv` (SHA-256 en el anexo B), que recoge el mismo acierto en `prefs.js`. Lo cruzo con las LNK de la P4: `pom.lnk` apunta a `E:\...\social-query-view\pom.xml` (01:05:50) y `social-query-view.lnk` se creó a las 01:06:37, 7 s antes de enviar el correo.
+
+    ![p8-thunderbird-prefs-usb-lmg.png](../capturas/luismi/p8-thunderbird-prefs-usb-lmg.png)
+
   - **Segunda fuente, la subida a Google Drive y el enlace compartido:**
-    - **00:51 · Web History, 22/02 de 01:24:24 a 01:25:00 (Opera):** "Google Drive: inicio de sesión" en accounts.google.com, contraseña a las 01:24:46 y entrada en drive.google.com/drive a las 01:25:00. Justo después, a las 01:30:01-01:30:12, aparecen las búsquedas de "bitcoin wallet" y "bitcoin wallet btc direct" y la visita a btcdirect.eu. Captura: [`p8-drive-login-lmg.png`](../capturas/luismi/p8-drive-login-lmg.png).
-    - **00:55 · Web Form Autofill (Opera,** `/vol_vol3/Users/Richard/AppData/Roaming/Opera Software/Opera Stable/Web Data`**):** campo `identifier` = proba1.seguridade@gmail.com, creado el 22/02 a las 01:24:47 CET, count 1. Es la cuenta con la que entró en Drive, la misma del correo. Captura: [`p8-autofill-cuenta-lmg.png`](../capturas/luismi/p8-autofill-cuenta-lmg.png).
-    - **01:00 · Fichero de sesión de Opera** `/vol_vol3/Users/Richard/AppData/Roaming/Opera Software/Opera Stable/Sessions/Session_13321547578074101` (Modified 22/02 14:53:37 CET): contiene el texto de la página de Google Drive "Mi unidad … **social-query.7z lo has subido hoy**". El comprimido del proyecto se había subido a Drive ese mismo día, antes de las 14:53. Captura: [`p8-opera-drive-subido-lmg.png`](../capturas/luismi/p8-opera-drive-subido-lmg.png).
-    - **00:52 · Web History, 22/02 de 15:01:28 a 15:01:49 (Opera):** diálogo de compartir de Google Drive, `drive.google.com/sharing/boq/driveshare?id=1Uw8umw_…`, "Mi unidad - Google Drive". Es el **mismo identificador** de fichero que envía por correo a las 15:06:09. Captura: [`p8-drive-compartir-lmg.png`](../capturas/luismi/p8-drive-compartir-lmg.png). **Límite de la captura:** la columna URL sale cortada (`driveshare?id=1…`) y no se ve el id entero. Lo comprobé en el CSV exportado de Web History (`Web_History_20261211092846.csv`, SHA-256 en el anexo B), donde las filas de 15:01:28 a 15:01:49 tienen la URL completa con `id=1Uw8umw_mZJdLbXfjBQzeRkeEQqzz-3s0`. Para verlo en Autopsy hay que seleccionar la fila de las 15:01:28 y mirar la pestaña Data Artifacts.
-    - **01:02 · Web Search (Opera):** "bitcoin wallet" y "bitcoin wallet btc direct" el 22/02 a las 01:30:01-01:30:12 (8 minutos después de la oferta de Tom) y otra vez a las **14:59:03**, 7 minutos antes de mandar el enlace con una dirección bitcoin. Captura: [`p8-busqueda-bitcoin-lmg.png`](../capturas/luismi/p8-busqueda-bitcoin-lmg.png).
+    - **00:51 · Web History, 22/02 de 01:24:24 a 01:25:00 (Opera):** "Google Drive: inicio de sesión" en accounts.google.com, contraseña a las 01:24:46 y entrada en drive.google.com/drive a las 01:25:00. Justo después, a las 01:30:01-01:30:12, aparecen las búsquedas de "bitcoin wallet" y "bitcoin wallet btc direct" y la visita a btcdirect.eu. Captura: `p8-drive-login-lmg.png`.
+
+      ![p8-drive-login-lmg.png](../capturas/luismi/p8-drive-login-lmg.png)
+
+    - **00:55 · Web Form Autofill (Opera,** `/vol_vol3/Users/Richard/AppData/Roaming/Opera Software/Opera Stable/Web Data`**):** campo `identifier` = proba1.seguridade@gmail.com, creado el 22/02 a las 01:24:47 CET, count 1. Es la cuenta con la que entró en Drive, la misma del correo. Captura: `p8-autofill-cuenta-lmg.png`.
+
+      ![p8-autofill-cuenta-lmg.png](../capturas/luismi/p8-autofill-cuenta-lmg.png)
+
+    - **01:00 · Fichero de sesión de Opera** `/vol_vol3/Users/Richard/AppData/Roaming/Opera Software/Opera Stable/Sessions/Session_13321547578074101` (Modified 22/02 14:53:37 CET): contiene el texto de la página de Google Drive "Mi unidad … **social-query.7z lo has subido hoy**". El comprimido del proyecto se había subido a Drive ese mismo día, antes de las 14:53. Captura: `p8-opera-drive-subido-lmg.png`.
+
+      ![p8-opera-drive-subido-lmg.png](../capturas/luismi/p8-opera-drive-subido-lmg.png)
+
+    - **00:52 · Web History, 22/02 de 15:01:28 a 15:01:49 (Opera):** diálogo de compartir de Google Drive, `drive.google.com/sharing/boq/driveshare?id=1Uw8umw_…`, "Mi unidad - Google Drive". Es el **mismo identificador** de fichero que envía por correo a las 15:06:09. Captura: `p8-drive-compartir-lmg.png`. **Límite de la captura:** la columna URL sale cortada (`driveshare?id=1…`) y no se ve el id entero. Lo comprobé en el CSV exportado de Web History (`Web_History_20261211092846.csv`, SHA-256 en el anexo B), donde las filas de 15:01:28 a 15:01:49 tienen la URL completa con `id=1Uw8umw_mZJdLbXfjBQzeRkeEQqzz-3s0`. Para verlo en Autopsy hay que seleccionar la fila de las 15:01:28 y mirar la pestaña Data Artifacts.
+
+      ![p8-drive-compartir-lmg.png](../capturas/luismi/p8-drive-compartir-lmg.png)
+
+    - **01:02 · Web Search (Opera):** "bitcoin wallet" y "bitcoin wallet btc direct" el 22/02 a las 01:30:01-01:30:12 (8 minutos después de la oferta de Tom) y otra vez a las **14:59:03**, 7 minutos antes de mandar el enlace con una dirección bitcoin. Captura: `p8-busqueda-bitcoin-lmg.png`.
+
+      ![p8-busqueda-bitcoin-lmg.png](../capturas/luismi/p8-busqueda-bitcoin-lmg.png)
+
     - Cierre: el 22/02 a las 17:26:36 cierra la sesión de Google en Opera (Web History, Logout).
 - **Límites:**
   - No he podido comprobar qué contiene el fichero de Drive: está fuera del equipo y protegido por contraseña. Que sea `social-query.7z` lo apoyan tres cosas: Drive dice que ese día se subió `social-query.7z`, Tom pide "el enlace con todo el código" y Richard le responde con "el enlace al material".
@@ -350,7 +545,10 @@
 - Fin: 02:26:52 (+01:00).
 - **Qué salió:** en los dos ficheros, los tres hashes son idénticos a los calculados el 04/12/2026 al recibir la imagen y hacer la copia. El script vuelve a avisar en amarillo de que el MD5 y el SHA-256 difieren de los anotados por Alan; son las dos erratas ya explicadas en la sección 0, no un cambio.
 - **Conclusión:** ni la maestra ni mi copia de trabajo han cambiado durante el análisis (del 04/12/2026 al 12/12/2026). La evidencia se ha preservado y la cadena de custodia se cierra sin incidencias. Línea para el registro de custodia: cierre del custodio y de la copia de Luis Miguel Gomila Domínguez, 12/12/2026 de 01:40:09 a 02:26:52 (+01:00), hashes anteriores, resultado "coinciden con los de recepción".
-- Captura: [`p0-cierre-custodia-lmg.png`](../capturas/luismi/p0-cierre-custodia-lmg.png). En la captura el texto de los avisos amarillos del SHA-256 sale partido por el ancho de la ventana ("errata … entada"), pero se lee completo en el transcript.
+- Captura: `p0-cierre-custodia-lmg.png`. En la captura el texto de los avisos amarillos del SHA-256 sale partido por el ancho de la ventana ("errata … entada"), pero se lee completo en el transcript.
+
+  ![p0-cierre-custodia-lmg.png](../capturas/luismi/p0-cierre-custodia-lmg.png)
+
 
 ---
 
