@@ -19,9 +19,10 @@
 ## Reglas que he aplicado
 
 - **La evidencia no se toca:** la maestra está en solo lectura y no se ha abierto en ninguna herramienta. Todo el análisis es sobre mi copia de trabajo.
-- **Solo lo que se pregunta:** he visto datos personales de Richard ajenos al encargo (compras, criptomonedas sin relación con el caso, noticias, conversaciones con contactos personales, preguntas de seguridad de la cuenta en la SAM, correos antiguos de 2018-2022). No se describen aquí y se han difuminado en las capturas. Las cifras del sueldo y la contraseña del fichero compartido también están difuminadas.
+- **Solo lo que se pregunta:** al revisar la imagen han aparecido datos personales de Richard ajenos al encargo. No se describen aquí ni se anotan, y donde salen en una captura están difuminados. Las cifras del sueldo y la contraseña del fichero compartido también están difuminadas.
 - **Nada de la evidencia en el repositorio:** ni la imagen, ni la copia, ni el caso de Autopsy, ni los ficheros exportados (CSV, Excel, SAM, pom.xml). Sus hashes quedan anotados al final de estas notas para que conste qué se revisó.
-- En **todas** mis capturas de Autopsy se ve el nombre del caso en la barra de título.
+- En mis capturas de Autopsy se ve el nombre del caso (`AFI-LuisMiguelGomila-P03`) en la barra de título o, en las que no la incluyen (ventanas de configuración, visor de registro recortado), el nombre de mi copia de trabajo `traidor-trabajo-LuisMiguelGomila.img`.
+- **Direcciones de correo:** en algunas capturas difuminé las direcciones de correo pensando que eran un dato sensible, pero no lo son: son las cuentas implicadas en el caso, hay que conocerlas y además aparecen en estas notas y sin difuminar en alguna captura. Por eso el difuminado de las direcciones no es coherente entre capturas y no tiene mayor importancia.
 
 ---
 
@@ -109,7 +110,7 @@
 
   ![p0-registro-zona-horaria-lmg.png](../capturas/luismi/p0-registro-zona-horaria-lmg.png)
 
-- Conclusión: el equipo está en **Europe/Madrid, CET (UTC+1)**, con CEST (UTC+2) en verano. Todos los hechos del caso son de febrero de 2023, así que van en CET. Propuesta al grupo: trabajar en Europe/Madrid indicando siempre CET/CEST.
+- Conclusión: el equipo está en **Europe/Madrid, CET (UTC+1)**, con CEST (UTC+2) en verano. Todos los hechos del caso son de febrero de 2023, así que van en CET. Lo propuse al grupo (trabajar en Europe/Madrid indicando siempre CET/CEST) y todos los integrantes cambiaron a esa zona.
 - **Aviso importante (descubierto el 11/12 a las 21:21, ver P4):** Autopsy 4.23.1 muestra las horas de **Shell Bags en UTC aunque las etiqueta como CET**. A esas horas hay que sumarles 1 h. El resto de artefactos sí salen bien en CET.
 
 ---
@@ -157,7 +158,7 @@
     - `richard` (RID 1001): creada el 20/02/2023 a las **19:33:00 CET**; **último inicio de sesión 22/02/2023 14:55:18 CET**; 16 inicios de sesión; 0 inicios fallidos; último cambio de contraseña 20/02 19:33:00; último intento con contraseña incorrecta 20/02 23:54:47; grupo **Administradores**; cuenta habilitada.
     - `defaultuser0` (RID 1000): creada 20/02 19:29:45 CET, 2 inicios, deshabilitada. Es la cuenta temporal que crea la instalación de Windows y explica la cuenta sin nombre de Autopsy.
     - Administrador (500), Invitado (501), DefaultAccount (503) y WDAGUtilityAccount (504): deshabilitadas y con 0 inicios.
-    - La columna Reset Data contiene preguntas de seguridad con sus respuestas: es un dato personal ajeno al encargo, no se anota y está difuminado en la captura.
+    - Hay una columna con datos personales ajenos al encargo: no se anota y está difuminada en la captura.
 
     Captura: `p2-sam-registry-explorer-lmg.png`.
 
@@ -275,6 +276,7 @@
   - Primera conexión: **lunes 20/02/2023 a las 21:09:49 CET**.
   - Última conexión: **miércoles 22/02/2023 a las 01:27:42 CET**.
   - No consta la desconexión.
+  - **Matiz sobre la "última conexión" (01:27:42):** el registro solo guarda la primera instalación (20/02 21:09:49) y la última conexión (22/02 01:27:42); no guarda las intermedias. Pero las LNK, las Shell Bags y el correo con la muestra (01:06:44) prueban que el USB ya estaba conectado y en uso **antes** de las 01:27:42 (la carpeta `E:\social-query-2.0` se creó a las 01:04:58 y se navegó de 01:05 a 01:06). Por tanto, las 01:27:42 no son la primera conexión de esa noche, sino la de una conexión posterior: lo más probable es que desconectara el USB y lo volviera a conectar. Lo apoya que `MountPoints2` se modificara a esa misma hora y que `Mantemento (E).lnk` se creara a las 01:28:06, 24 s después. Es una interpretación mía: el registro no tiene la conexión anterior con hora propia. Después de esa conexión no consta desconexión, y el `.7z` se abre con 7-Zip a las 18:05:58, así que el USB siguió conectado o se volvió a conectar durante el 22/02.
 
   En el USB estaba la carpeta del proyecto **`social-query-2.0`** (creada en E: a las 01:04:58 y abierta de 01:05 a 01:06 del 22/02) y el comprimido **`E:\social-query.7z`**, abierto con 7-Zip el 22/02 a las 18:05:58. Las conexiones registradas son fuera del horario laboral. La apertura del `.7z` (18:05:58) queda justo después de las 18:00.
 - **Errores o callejones:** Windows Portable Devices (21:07) y la diferencia de 1 h de las Shell Bags.
@@ -440,7 +442,7 @@
   - **00:21 · Exporto [Gmail]/Enviados (11) y Default/Default (44).**
     - La cuenta de correo de Richard es **proba1.seguridade@gmail.com** (firma "Richard Eduardo Warner").
     - Su interlocutor es **"Tom", proba2.seguridade@gmail.com**, que actúa como comprador de la información.
-    - Los correos con contactos personales y los de servicios de 2018 a 2022 son ajenos al encargo: no se describen. Los he revisado y **no llevan adjuntos ni información de la empresa**.
+    - El resto de correos son ajenos al encargo y no se describen. Los he revisado y **no llevan adjuntos ni información de la empresa**.
   - **00:31 · Callejón:** el "Re: Cambios" de [Gmail]/Enviados sale **sin adjuntos** en Autopsy. **00:32:** la copia del mismo correo en [Gmail]/Todos **sí** muestra los 4 adjuntos.
   - **Buzón Enviados:** `.../[Gmail].sbd/Enviados`, mbox de 147.483 bytes, Modified 22/02 15:26:00 CET, Created 20/02 20:53:13 CET, MD5 `ad91206948c9ad39e4cbd5c8c19101a5`, SHA-256 `fb18f6e21cb45f1f0a22771658ef7505a6e93bd78c4a6591a3c8817b53bb14fe`. El buzón Todos ocupa 721.317 bytes y se modificó el 22/02 a las 15:26:03.
   - **Correos clave (hora de Date Received, CET):**
@@ -464,7 +466,7 @@
 
       ![p8-correo-tom-100k-lmg.png](../capturas/luismi/p8-correo-tom-100k-lmg.png)
 
-    - **15:06:09 · Richard -> Tom, "material":** "Aquí tienes el enlace al material. `https://drive.google.com/file/d/1Uw8umw_mZJdLbXfjBQzeRkeEQqzz-3s0/view?usp=share_link`. **Está protegido por contraseña.** En cuanto me hayas ingresado el dinero, te la doy." Incluye una dirección bitcoin para el cobro (visible en la captura). Captura: `p8-correo-material-enlace-lmg.png` (00:35).
+    - **15:06:09 · Richard -> Tom, "material":** "Aquí tienes el enlace al material. (enlace a un fichero de Google Drive; la dirección completa no se reproduce aquí ni se ve en las capturas). **Está protegido por contraseña.** En cuanto me hayas ingresado el dinero, te la doy." Incluye una dirección bitcoin para el cobro (visible en la captura). Captura: `p8-correo-material-enlace-lmg.png` (00:35).
 
       ![p8-correo-material-enlace-lmg.png](../capturas/luismi/p8-correo-material-enlace-lmg.png)
 
@@ -507,7 +509,7 @@
 
       ![p8-opera-drive-subido-lmg.png](../capturas/luismi/p8-opera-drive-subido-lmg.png)
 
-    - **00:52 · Web History, 22/02 de 15:01:28 a 15:01:49 (Opera):** diálogo de compartir de Google Drive, `drive.google.com/sharing/boq/driveshare?id=1Uw8umw_…`, "Mi unidad - Google Drive". Es el **mismo identificador** de fichero que envía por correo a las 15:06:09. Captura: `p8-drive-compartir-lmg.png`. **Límite de la captura:** la columna URL sale cortada (`driveshare?id=1…`) y no se ve el id entero. Lo comprobé en el CSV exportado de Web History (`Web_History_20261211092846.csv`, SHA-256 en el anexo B), donde las filas de 15:01:28 a 15:01:49 tienen la URL completa con `id=1Uw8umw_mZJdLbXfjBQzeRkeEQqzz-3s0`. Para verlo en Autopsy hay que seleccionar la fila de las 15:01:28 y mirar la pestaña Data Artifacts.
+    - **00:52 · Web History, 22/02 de 15:01:28 a 15:01:49 (Opera):** diálogo de compartir de Google Drive, `drive.google.com/sharing/boq/driveshare?id=…`, "Mi unidad - Google Drive". Es el **mismo identificador** de fichero que envía por correo a las 15:06:09. Captura: `p8-drive-compartir-lmg.png`. **Límite de la captura:** la columna URL sale cortada (`driveshare?id=1…`) y no se ve el id entero. Lo comprobé en el CSV exportado de Web History (`Web_History_20261211092846.csv`, SHA-256 en el anexo B), donde las filas de 15:01:28 a 15:01:49 tienen la URL completa y su identificador coincide con el del enlace del correo de las 15:06:09 (no lo reproduzco aquí). Para verlo en Autopsy hay que seleccionar la fila de las 15:01:28 y mirar la pestaña Data Artifacts.
 
       ![p8-drive-compartir-lmg.png](../capturas/luismi/p8-drive-compartir-lmg.png)
 
