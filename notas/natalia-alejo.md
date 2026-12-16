@@ -265,6 +265,24 @@ y la descarga de VLC a las 15:29 y 15:34. El resto es fuera de horario.
 **Límites:** el historial prueba que se visitó la página, no que se viera el vídeo o la
 película. No vi ningún fichero de vídeo en las descargas que revisé.
 
+**Segunda fuente (16/12/2026):** Autopsy → `Run Programs`, que lee los ficheros Prefetch de
+`Windows\Prefetch` (registran qué programas se ejecutaron).
+
+- **VLC:** el instalador `VLC-3.0.18-WIN64.EXE` se ejecutó el 22/02 a las 15:34:35 y `VLC.EXE`
+  el 22/02 a las 17:24:57 (1 vez, en `Program Files\VideoLAN\VLC`). Casa con la descarga de
+  las 15:34 y las dos horas caen dentro del horario supuesto.
+- **Opera** (`OPERA.EXE-58AB7365.pf`, 11 ejecuciones, en `AppData\Local\Programs\Opera`): una
+  ejecución el 21/02 a las 14:11:04, la hora en que empieza el historial de fútbol de ese día.
+- **Firefox** (`FIREFOX.EXE-A606B53C.pf`, 39 ejecuciones; su instalador se ejecutó el 20/02
+  a las 19:50:38): las cinco horas que muestra son de la noche del 22/02 (22:29–22:55).
+  **No confirma** la ejecución de las 15:29: esa hora solo la prueba el historial web.
+- **Límite:** Prefetch prueba que el programa se ejecutó, no qué se hizo con él, y solo guarda
+  las últimas 8 horas de cada programa.
+
+Capturas de la segunda fuente: [VLC](../capturas/natalia/p5-prefetch-vlc-ejecutado-naa.png) ·
+[Opera](../capturas/natalia/p5-prefetch-opera-ejecutado-naa.png) ·
+[Firefox](../capturas/natalia/p5-prefetch-firefox-ejecutado-naa.png)
+
 Capturas: [primera vista del historial](../capturas/natalia/p5-historial-web-futbol-naa.png) ·
 [fútbol](../capturas/natalia/p5-futbol-historial-opera-21feb-naa.png) ·
 [rock](../capturas/natalia/p5-rock-historial-opera-22feb-naa.png) ·
@@ -325,6 +343,25 @@ Capturas: [correo 01:40](../capturas/natalia/p6-correo-me-las-piro-22feb-0140-na
 **Conclusión:** sí, **Opera** estaba configurado para abrirse al iniciar sesión, y no consta
 que se desactivara. La clave `Run` se modificó por última vez el 20/02/2023 a las 20:40:49 CET
 (es la fecha de la clave entera, no necesariamente la de Opera).
+
+**Segunda fuente (16/12/2026):** comparé los inicios de sesión de `richard` (evento 4624, tipo 2;
+cada inicio aparece dos veces con la misma hora) con las ejecuciones de `OPERA.EXE` que muestra
+Prefetch. Desde que se modificó la clave `Run` (20/02 20:40:49), en las filas de Prefetch que
+revisé Opera arranca entre 14 y 38 segundos después de varios inicios de sesión:
+
+| Inicio de sesión | Ejecución de Opera |
+|---|---|
+| 20/02 23:54:30 y 23:54:51 | 20/02 23:55:08 |
+| 21/02 14:10:27 | 21/02 14:11:04 |
+| 22/02 02:00:41 | 22/02 02:01:00 |
+| 22/02 14:52:29 y 14:52:39 | 22/02 14:52:53 |
+
+No vi un arranque de Opera cercano tras los inicios de las 21/02 14:13:23, 22/02 00:18, 00:45 y
+14:55:18. Es coherente con la clave `Run`, pero no pruebo que Opera arrancara en todos los
+inicios de sesión: Prefetch guarda pocas horas por programa y solo revisé las filas visibles.
+
+Capturas de la segunda fuente: [inicios de sesión de richard](../capturas/natalia/p7-logons-richard-4624-lista-naa.png) ·
+[ejecuciones de Opera](../capturas/natalia/p5-prefetch-opera-ejecutado-naa.png)
 
 Capturas: [clave Run](../capturas/natalia/p7-registro-run-opera-naa.png) ·
 [ruta de Opera](../capturas/natalia/p7-registro-run-opera-ruta-naa.png) ·
