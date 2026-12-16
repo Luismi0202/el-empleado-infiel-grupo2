@@ -408,10 +408,36 @@ Adjuntos: [lista](../capturas/natalia/p8-adjuntos-muestra-lista-naa.png) ·
 
 ---
 
+## 9. Cierre: hashes al terminar (16/12/2026, 12:10–12:30)
+
+Al dar por terminado el análisis volví a calcular los tres hashes de mi copia y de la maestra y
+los comparé con los del 07/12 (apartado 1). Primero guardé los valores esperados y luego los
+calculé y comparé en el mismo comando:
+
+```powershell
+$e = [ordered]@{ MD5='DFDFBA2231E3FA409676B1B737474288'; SHA1='F476A81089A10F9D5393AA8C2F8BBCCDB87F7D3C'; SHA256='66D6EE7A61EA7A986E8F6BB54B9986F79D95B5A0278BEF86678ED42ACE320D9B' }
+foreach ($a in $e.Keys) { $h = (Get-FileHash C:\forense\P03\copia\traidor.img -Algorithm $a).Hash; "$a $h " + $(if ($h -eq $e[$a]) { 'COINCIDE' } else { 'DIFIERE' }) }
+```
+
+Para la maestra repetí el segundo comando con la ruta `C:\forense\P03\maestra\traidor.img`.
+
+| Fichero | Hora | MD5 | SHA-1 | SHA-256 | Resultado |
+|---|---|---|---|---|---|
+| `copia\traidor.img` | 12:10:04–12:19:01 | `DFDFBA2231E3FA409676B1B737474288` | `F476A81089A10F9D5393AA8C2F8BBCCDB87F7D3C` | `66D6EE7A61EA7A986E8F6BB54B9986F79D95B5A0278BEF86678ED42ACE320D9B` | Los tres coinciden |
+| `maestra\traidor.img` | 12:20:14–12:30:45 | `DFDFBA2231E3FA409676B1B737474288` | `F476A81089A10F9D5393AA8C2F8BBCCDB87F7D3C` | `66D6EE7A61EA7A986E8F6BB54B9986F79D95B5A0278BEF86678ED42ACE320D9B` | Los tres coinciden |
+
+**Conclusión:** la maestra y mi copia de trabajo son idénticas a las del 07/12, así que no han
+cambiado durante el análisis.
+
+Capturas: [hashes de cierre de la copia](../capturas/natalia/p1-hashes-cierre-copia-naa.png) ·
+[hashes de cierre de la maestra](../capturas/natalia/p1-hashes-cierre-maestra-naa.png)
+
+---
+
 ## Límites generales y pendientes
 
 - No analicé el espacio no asignado ni ejecuté Keyword Search.
 - No revisé `Web Form Autofill`, `Web Bookmarks` ni los documentos PDF.
 - El horario de trabajo (lunes a viernes, 9:00–18:00) es una suposición del grupo: no consta
   en la imagen.
-- Pendiente al cerrar: volver a calcular los hashes de mi copia y compararlos.
+- Hashes de cierre hechos el 16/12/2026 (apartado 9).
