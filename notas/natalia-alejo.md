@@ -248,7 +248,7 @@ video:    youtube\.com/watch
 | Mar 21/02 18:00–18:51 | Fútbol (prensa y vídeos) | Opera | No |
 | Mié 22/02 15:11–18:00 | Vídeos de música rock | Opera | **Sí** |
 | Mié 22/02 15:29:30 | Búsqueda para descargar una película | Firefox | **Sí** |
-| Mié 22/02 15:34:19 | Descarga del reproductor VLC 3.0.18 | — | **Sí** |
+| Mié 22/02 15:34:19 | Descarga del reproductor VLC 3.0.18 | Edge | **Sí** |
 
 También hay fútbol y rock de madrugada (por ejemplo, el 22/02), fuera de ese horario.
 
@@ -271,6 +271,12 @@ película. No vi ningún fichero de vídeo en las descargas que revisé.
 - **VLC:** el instalador `VLC-3.0.18-WIN64.EXE` se ejecutó el 22/02 a las 15:34:35 y `VLC.EXE`
   el 22/02 a las 17:24:57 (1 vez, en `Program Files\VideoLAN\VLC`). Casa con la descarga de
   las 15:34 y las dos horas caen dentro del horario supuesto.
+- **Descarga de VLC:** la hizo **Microsoft Edge** (Autopsy → `Web Downloads`, y `Source File
+  Metadata` apunta a `AppData\Local\Microsoft\Edge\User Data\Default\History`). El 22/02
+  Edge visitó la web de VideoLAN a las 15:34:08–15:34:10 (llegó desde Bing) y descargó
+  `C:\Users\Richard\Downloads\vlc-3.0.18-win64.exe` a las 15:34:19, desde `get.videolan.org`
+  (y una réplica en `softlibre.unizar.es`). El instalador se ejecutó 16 segundos después
+  (15:34:35, Prefetch). Son tres fuentes que cuadran.
 - **Opera** (`OPERA.EXE-58AB7365.pf`, 11 ejecuciones, en `AppData\Local\Programs\Opera`): una
   ejecución el 21/02 a las 14:11:04, la hora en que empieza el historial de fútbol de ese día.
 - **Firefox** (`FIREFOX.EXE-A606B53C.pf`, 39 ejecuciones; su instalador se ejecutó el 20/02
@@ -279,7 +285,8 @@ película. No vi ningún fichero de vídeo en las descargas que revisé.
 - **Límite:** Prefetch prueba que el programa se ejecutó, no qué se hizo con él, y solo guarda
   las últimas 8 horas de cada programa.
 
-Capturas de la segunda fuente: [VLC](../capturas/natalia/p5-prefetch-vlc-ejecutado-naa.png) ·
+Capturas de la segunda fuente: [descarga de VLC en Edge](../capturas/natalia/p5-descarga-vlc-edge-metadatos-naa.png) ·
+[VLC](../capturas/natalia/p5-prefetch-vlc-ejecutado-naa.png) ·
 [Opera](../capturas/natalia/p5-prefetch-opera-ejecutado-naa.png) ·
 [Firefox](../capturas/natalia/p5-prefetch-firefox-ejecutado-naa.png)
 
