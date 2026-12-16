@@ -7,6 +7,7 @@ Práctica P03 «El empleado infiel» · Ref. ITS-P03 · Caso de Autopsy `AFI-Nat
 - **Hora de trabajo** (cuándo hice cada paso): hora peninsular, UTC+1, fecha real de 2026.
 - **Hora de los hechos** (lo que pasó en el portátil): CET (UTC+1), fechas de 2023.
 - El visor de registro de Autopsy muestra GMT (UTC+0): les sumo 1 hora.
+- Las capturas de Autopsy llevan el nombre del caso en la barra de título. Excepciones: las dos del cambio de memoria (se hicieron antes de crear el caso) y las tres del asistente «Add Data Source» (fuente de datos y módulos), que son diálogos recortados sin la ventana principal; el caso se ve en `p0-autopsy-nombre-del-caso` y `p0-autopsy-ingest-iniciado`. Las de PowerShell (`p1-*` y `p2-eventos`) no son de Autopsy.
 - En las capturas de correos he pixelado el enlace, la contraseña, la dirección de pago, las cifras de dinero y la dirección de una tercera persona. Los datos originales los conservo en mis ficheros de trabajo.
 
 ## Herramientas
@@ -25,7 +26,7 @@ Práctica P03 «El empleado infiel» · Ref. ITS-P03 · Caso de Autopsy `AFI-Nat
 |---|---|
 | 15:58 | Anoto la descarga de la imagen desde el enlace del enunciado, con mi cuenta de educaand |
 | 16:00 | La muevo a `C:\forense\P03\maestra\` y la marco como solo lectura, antes de calcular hashes |
-| 16:19 | Hago la copia de trabajo en `C:\forense\P03\copia\` y compruebo sus hashes |
+| 16:11–16:19 | Hago la copia de trabajo en `C:\forense\P03\copia\` (comando a las 16:11:01) y calculo sus hashes (listos a las 16:19:08) |
 | 16:19 | Guardo el `.zip` original en `C:\forense\P03\` como respaldo |
 | 16:22 | Subo la memoria de Autopsy (Maximum JVM Memory) de 4 GB a 6 GB: la imagen ocupa 50 GB |
 | 16:23 | Creo el caso `AFI-NataliaAlejo-P03` |
