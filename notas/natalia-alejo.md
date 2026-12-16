@@ -285,10 +285,24 @@ película. No vi ningún fichero de vídeo en las descargas que revisé.
 - **Límite:** Prefetch prueba que el programa se ejecutó, no qué se hizo con él, y solo guarda
   las últimas 8 horas de cada programa.
 
+Los tres ficheros Prefetch (ruta real `C:\Windows\Prefetch\`, fechas en CET):
+
+| Fichero | Tamaño (bytes) | Creado | Modificado | MD5 |
+|---|---|---|---|---|
+| `VLC.EXE-A11F73EE.pf` | 15.399 | 22/02 17:25:03 | 22/02 17:25:03 | `087257ac247ab7775b854690633bdb65` |
+| `OPERA.EXE-58AB7365.pf` | 90.180 | 20/02 19:42:57 | 22/02 14:53:12 | `098b0b1d537daec9894456f9d067cea9` |
+| `FIREFOX.EXE-A606B53C.pf` | 70.265 | 20/02 19:52:06 | 22/02 22:56:00 | `369562926ef3b0269488d6e59540b51f` |
+
+Hay un segundo fichero de Opera, `OPERA.EXE-58AB7366.pf`, con ejecuciones de la tarde y la noche del
+22/02 que no he usado. Los SHA-256 están en las fichas del anexo.
+
 Capturas de la segunda fuente: [descarga de VLC en Edge](../capturas/natalia/p5-descarga-vlc-edge-metadatos-naa.png) ·
 [VLC](../capturas/natalia/p5-prefetch-vlc-ejecutado-naa.png) ·
 [Opera](../capturas/natalia/p5-prefetch-opera-ejecutado-naa.png) ·
-[Firefox](../capturas/natalia/p5-prefetch-firefox-ejecutado-naa.png)
+[Firefox](../capturas/natalia/p5-prefetch-firefox-ejecutado-naa.png) ·
+[metadatos Prefetch de VLC](../capturas/natalia/p5-metadatos-prefetch-vlc-naa.png) ·
+[de Opera](../capturas/natalia/p5-metadatos-prefetch-opera-naa.png) ·
+[de Firefox](../capturas/natalia/p5-metadatos-prefetch-firefox-naa.png)
 
 Capturas: [primera vista del historial](../capturas/natalia/p5-historial-web-futbol-naa.png) ·
 [fútbol](../capturas/natalia/p5-futbol-historial-opera-21feb-naa.png) ·
