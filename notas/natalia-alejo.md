@@ -248,7 +248,7 @@ video:    youtube\.com/watch
 | Mar 21/02 18:00–18:51 | Fútbol (prensa y vídeos) | Opera | No |
 | Mié 22/02 15:11–18:00 | Vídeos de música rock | Opera | **Sí** |
 | Mié 22/02 15:29:30 | Búsqueda para descargar una película | Firefox | **Sí** |
-| Mié 22/02 15:34:19 | Descarga del reproductor VLC 3.0.18 | — | **Sí** |
+| Mié 22/02 15:34:19 | Descarga del reproductor VLC 3.0.18 | Edge | **Sí** |
 
 También hay fútbol y rock de madrugada (por ejemplo, el 22/02), fuera de ese horario.
 
@@ -264,6 +264,45 @@ y la descarga de VLC a las 15:29 y 15:34. El resto es fuera de horario.
 
 **Límites:** el historial prueba que se visitó la página, no que se viera el vídeo o la
 película. No vi ningún fichero de vídeo en las descargas que revisé.
+
+**Segunda fuente (16/12/2026):** Autopsy → `Run Programs`, que lee los ficheros Prefetch de
+`Windows\Prefetch` (registran qué programas se ejecutaron).
+
+- **VLC:** el instalador `VLC-3.0.18-WIN64.EXE` se ejecutó el 22/02 a las 15:34:35 y `VLC.EXE`
+  el 22/02 a las 17:24:57 (1 vez, en `Program Files\VideoLAN\VLC`). Casa con la descarga de
+  las 15:34 y las dos horas caen dentro del horario supuesto.
+- **Descarga de VLC:** la hizo **Microsoft Edge** (Autopsy → `Web Downloads`, y `Source File
+  Metadata` apunta a `AppData\Local\Microsoft\Edge\User Data\Default\History`). El 22/02
+  Edge visitó la web de VideoLAN a las 15:34:08–15:34:10 (llegó desde Bing) y descargó
+  `C:\Users\Richard\Downloads\vlc-3.0.18-win64.exe` a las 15:34:19, desde `get.videolan.org`
+  (y una réplica en `softlibre.unizar.es`). El instalador se ejecutó 16 segundos después
+  (15:34:35, Prefetch). Son tres fuentes que cuadran.
+- **Opera** (`OPERA.EXE-58AB7365.pf`, 11 ejecuciones, en `AppData\Local\Programs\Opera`): una
+  ejecución el 21/02 a las 14:11:04, la hora en que empieza el historial de fútbol de ese día.
+- **Firefox** (`FIREFOX.EXE-A606B53C.pf`, 39 ejecuciones; su instalador se ejecutó el 20/02
+  a las 19:50:38): las cinco horas que muestra son de la noche del 22/02 (22:29–22:55).
+  **No confirma** la ejecución de las 15:29: esa hora solo la prueba el historial web.
+- **Límite:** Prefetch prueba que el programa se ejecutó, no qué se hizo con él, y solo guarda
+  las últimas 8 horas de cada programa.
+
+Los tres ficheros Prefetch (ruta real `C:\Windows\Prefetch\`, fechas en CET):
+
+| Fichero | Tamaño (bytes) | Creado | Modificado | MD5 |
+|---|---|---|---|---|
+| `VLC.EXE-A11F73EE.pf` | 15.399 | 22/02 17:25:03 | 22/02 17:25:03 | `087257ac247ab7775b854690633bdb65` |
+| `OPERA.EXE-58AB7365.pf` | 90.180 | 20/02 19:42:57 | 22/02 14:53:12 | `098b0b1d537daec9894456f9d067cea9` |
+| `FIREFOX.EXE-A606B53C.pf` | 70.265 | 20/02 19:52:06 | 22/02 22:56:00 | `369562926ef3b0269488d6e59540b51f` |
+
+Hay un segundo fichero de Opera, `OPERA.EXE-58AB7366.pf`, con ejecuciones de la tarde y la noche del
+22/02 que no he usado. Los SHA-256 están en las fichas del anexo.
+
+Capturas de la segunda fuente: [descarga de VLC en Edge](../capturas/natalia/p5-descarga-vlc-edge-metadatos-naa.png) ·
+[VLC](../capturas/natalia/p5-prefetch-vlc-ejecutado-naa.png) ·
+[Opera](../capturas/natalia/p5-prefetch-opera-ejecutado-naa.png) ·
+[Firefox](../capturas/natalia/p5-prefetch-firefox-ejecutado-naa.png) ·
+[metadatos Prefetch de VLC](../capturas/natalia/p5-metadatos-prefetch-vlc-naa.png) ·
+[de Opera](../capturas/natalia/p5-metadatos-prefetch-opera-naa.png) ·
+[de Firefox](../capturas/natalia/p5-metadatos-prefetch-firefox-naa.png)
 
 Capturas: [primera vista del historial](../capturas/natalia/p5-historial-web-futbol-naa.png) ·
 [fútbol](../capturas/natalia/p5-futbol-historial-opera-21feb-naa.png) ·
@@ -326,6 +365,25 @@ Capturas: [correo 01:40](../capturas/natalia/p6-correo-me-las-piro-22feb-0140-na
 que se desactivara. La clave `Run` se modificó por última vez el 20/02/2023 a las 20:40:49 CET
 (es la fecha de la clave entera, no necesariamente la de Opera).
 
+**Segunda fuente (16/12/2026):** comparé los inicios de sesión de `richard` (evento 4624, tipo 2;
+cada inicio aparece dos veces con la misma hora) con las ejecuciones de `OPERA.EXE` que muestra
+Prefetch. Desde que se modificó la clave `Run` (20/02 20:40:49), en las filas de Prefetch que
+revisé Opera arranca entre 14 y 38 segundos después de varios inicios de sesión:
+
+| Inicio de sesión | Ejecución de Opera |
+|---|---|
+| 20/02 23:54:30 y 23:54:51 | 20/02 23:55:08 |
+| 21/02 14:10:27 | 21/02 14:11:04 |
+| 22/02 02:00:41 | 22/02 02:01:00 |
+| 22/02 14:52:29 y 14:52:39 | 22/02 14:52:53 |
+
+No vi un arranque de Opera cercano tras los inicios de las 21/02 14:13:23, 22/02 00:18, 00:45 y
+14:55:18. Es coherente con la clave `Run`, pero no pruebo que Opera arrancara en todos los
+inicios de sesión: Prefetch guarda pocas horas por programa y solo revisé las filas visibles.
+
+Capturas de la segunda fuente: [inicios de sesión de richard](../capturas/natalia/p7-logons-richard-4624-lista-naa.png) ·
+[ejecuciones de Opera](../capturas/natalia/p5-prefetch-opera-ejecutado-naa.png)
+
 Capturas: [clave Run](../capturas/natalia/p7-registro-run-opera-naa.png) ·
 [ruta de Opera](../capturas/natalia/p7-registro-run-opera-ruta-naa.png) ·
 [StartupApproved](../capturas/natalia/p7-startupapproved-sin-valores-naa.png) ·
@@ -355,6 +413,10 @@ Capturas: [clave Run](../capturas/natalia/p7-registro-run-opera-naa.png) ·
 | 22/02 15:06 | Envía un enlace a Drive protegido con contraseña y pide el pago |
 | 22/02 15:08 | Tom responde que ya está hecho y pide la contraseña |
 | 22/02 15:10 | Envía la contraseña |
+
+   La oferta de las 01:22:41 está en otro fichero de correo, `ImapMail/imap.gmail.com/INBOX`
+   (carpeta `Default`, 1.582.348 bytes; MD5 `a97fb1844415fb0a1f8a63b692ee3af0`), no en `Todos`.
+   Captura de sus metadatos: [fichero INBOX](../capturas/natalia/p8-metadatos-fichero-correo-default-inbox-naa.png).
 
 3. Los 4 adjuntos son ficheros `pom.xml` (configuración) del proyecto **Social Query 2.0**:
 
@@ -408,10 +470,36 @@ Adjuntos: [lista](../capturas/natalia/p8-adjuntos-muestra-lista-naa.png) ·
 
 ---
 
+## 9. Cierre: hashes al terminar (16/12/2026, 12:10–12:30)
+
+Al dar por terminado el análisis volví a calcular los tres hashes de mi copia y de la maestra y
+los comparé con los del 07/12 (apartado 1). Primero guardé los valores esperados y luego los
+calculé y comparé en el mismo comando:
+
+```powershell
+$e = [ordered]@{ MD5='DFDFBA2231E3FA409676B1B737474288'; SHA1='F476A81089A10F9D5393AA8C2F8BBCCDB87F7D3C'; SHA256='66D6EE7A61EA7A986E8F6BB54B9986F79D95B5A0278BEF86678ED42ACE320D9B' }
+foreach ($a in $e.Keys) { $h = (Get-FileHash C:\forense\P03\copia\traidor.img -Algorithm $a).Hash; "$a $h " + $(if ($h -eq $e[$a]) { 'COINCIDE' } else { 'DIFIERE' }) }
+```
+
+Para la maestra repetí el segundo comando con la ruta `C:\forense\P03\maestra\traidor.img`.
+
+| Fichero | Hora | MD5 | SHA-1 | SHA-256 | Resultado |
+|---|---|---|---|---|---|
+| `copia\traidor.img` | 12:10:04–12:19:01 | `DFDFBA2231E3FA409676B1B737474288` | `F476A81089A10F9D5393AA8C2F8BBCCDB87F7D3C` | `66D6EE7A61EA7A986E8F6BB54B9986F79D95B5A0278BEF86678ED42ACE320D9B` | Los tres coinciden |
+| `maestra\traidor.img` | 12:20:14–12:30:45 | `DFDFBA2231E3FA409676B1B737474288` | `F476A81089A10F9D5393AA8C2F8BBCCDB87F7D3C` | `66D6EE7A61EA7A986E8F6BB54B9986F79D95B5A0278BEF86678ED42ACE320D9B` | Los tres coinciden |
+
+**Conclusión:** la maestra y mi copia de trabajo son idénticas a las del 07/12, así que no han
+cambiado durante el análisis.
+
+Capturas: [hashes de cierre de la copia](../capturas/natalia/p1-hashes-cierre-copia-naa.png) ·
+[hashes de cierre de la maestra](../capturas/natalia/p1-hashes-cierre-maestra-naa.png)
+
+---
+
 ## Límites generales y pendientes
 
 - No analicé el espacio no asignado ni ejecuté Keyword Search.
 - No revisé `Web Form Autofill`, `Web Bookmarks` ni los documentos PDF.
 - El horario de trabajo (lunes a viernes, 9:00–18:00) es una suposición del grupo: no consta
   en la imagen.
-- Pendiente al cerrar: volver a calcular los hashes de mi copia y compararlos.
+- Hashes de cierre hechos el 16/12/2026 (apartado 9).
