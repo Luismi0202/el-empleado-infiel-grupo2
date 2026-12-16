@@ -400,6 +400,10 @@ Capturas: [clave Run](../capturas/natalia/p7-registro-run-opera-naa.png) ·
 | 22/02 15:08 | Tom responde que ya está hecho y pide la contraseña |
 | 22/02 15:10 | Envía la contraseña |
 
+   La oferta de las 01:22:41 está en otro fichero de correo, `ImapMail/imap.gmail.com/INBOX`
+   (carpeta `Default`, 1.582.348 bytes; MD5 `a97fb1844415fb0a1f8a63b692ee3af0`), no en `Todos`.
+   Captura de sus metadatos: [fichero INBOX](../capturas/natalia/p8-metadatos-fichero-correo-default-inbox-naa.png).
+
 3. Los 4 adjuntos son ficheros `pom.xml` (configuración) del proyecto **Social Query 2.0**:
 
 | Parte | Tamaño (bytes) | MD5 |
