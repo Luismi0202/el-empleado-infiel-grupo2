@@ -4,7 +4,7 @@
 - **Caso de Autopsy:** `AFI-LuisMiguelGomila-P03` (en `D:\P03\autopsy`)
 - **Evidencia:** `traidor.img` (maestra) -> mi copia de trabajo `traidor-trabajo-LuisMiguelGomila.img`
 - **Zona horaria de trabajo:** Europe/Madrid. En febrero de 2023 es CET (UTC+1). Es la zona del propio equipo analizado (ver 0.2) y la que he configurado en Autopsy. **Todas las horas de la imagen van en CET** salvo que se indique UTC.
-- **Horas de mis pasos:** hora local de mi equipo de análisis (Europe/Madrid, CET). Días de trabajo: 04/12/2026 (custodia e ingesta), 06/12/2026 (fin de la ingesta), 11/12/2026 y 12/12/2026 (análisis de las ocho preguntas).
+- **Horas de mis pasos:** hora local de mi equipo de análisis (Europe/Madrid, CET). Días de trabajo: 02/12/2026 (recepción de la imagen), 04/12/2026 (comprobación de hashes, copia e ingesta), 06/12/2026 (fin de la ingesta), 11/12/2026 y 12/12/2026 (análisis de las ocho preguntas).
 - **Horario laboral supuesto (decisión, 11/12 21:27):** de lunes a viernes, de 9:00 a 18:00 (hora de Madrid). Fechas del caso: lunes 20/02/2023, martes 21/02/2023 y miércoles 22/02/2023.
 
 ## Herramientas
@@ -26,9 +26,11 @@
 
 ---
 
-## 0. Recepción y copia de trabajo (04/12/2026)
+## 0. Recepción (02/12/2026) y copia de trabajo (04/12/2026)
 
 - **Custodio del grupo: yo, Luis Miguel Gomila Domínguez.** Por eso recibo la imagen, compruebo los hashes de la maestra frente a los de Alan, abro el registro de custodia y hago el cierre final de la maestra. Todo queda en el transcript `D:\P03\log-custodia-LuisMiguelGomila.txt`.
+- **02/12/2026 (hora no anotada) · Recepción.** Recibo la imagen `traidor.img` de Alan (sistemas de InnovaTech) por el enlace de descarga del encargo. La guardo sin abrirla.
+- **02/12/2026 · Entrega a Gonzalo.** Ese mismo día paso una copia de la imagen a Gonzalo García Vega, que calcula sus hashes a las 16:57-16:58. **Error de orden:** se la pasé antes de comparar yo los hashes con los de Alan (lo hice el 04/12). Sus hashes coinciden con los que calculo después para la maestra, así que la copia que recibió es correcta.
 - Primera transferencia del registro: Alan (sistemas de InnovaTech) -> Luis Miguel Gomila Domínguez (custodio), con los hashes que anotó Alan y el resultado de mi comprobación (abajo).
 - **16:10 · Error (callejón sin salida).** Primer intento de verificación: falló porque la ruta `D:\P03\maestra\traidor.img` no existía. La imagen seguía en `D:\traidor.img`. No se llegó a calcular ningún hash. Lo corrijo creando las carpetas y moviendo la imagen a `D:\P03\maestra\`.
 - **16:12:48 a 16:35:45 · Verificación de la maestra** (53.687.091.200 bytes), **antes de abrirla en ninguna herramienta**:
@@ -537,7 +539,7 @@
 
 - Como custodio compruebo la maestra y, como integrante, mi copia de trabajo. Los hashes de cierre de las copias de los compañeros los recojo yo en el registro de custodia.
 - **Antes de las 01:40 ·** Cierro el caso en Autopsy (Case -> Close Case) y salgo del programa, para que la copia no esté abierta mientras se calcula el hash.
-- **01:40:09 a 02:26:52 ·** Ejecuto el bloque 3 de la guía en una ventana nueva de PowerShell 5.1, con el mismo transcript `D:\P03\log-custodia-LuisMiguelGomila.txt`. La referencia son los hashes calculados al recibir la imagen el 04/12/2026, no los de Alan.
+- **01:40:09 a 02:26:52 ·** Ejecuto el bloque 3 de la guía en una ventana nueva de PowerShell 5.1, con el mismo transcript `D:\P03\log-custodia-LuisMiguelGomila.txt`. La referencia son los hashes calculados al comprobar la imagen el 04/12/2026, no los de Alan.
 
 | Fichero | Inicio | Tamaño | MD5 | SHA-1 | SHA-256 | Resultado |
 |---|---|---|---|---|---|---|
@@ -545,8 +547,8 @@
 | Copia `D:\P03\trabajo\traidor-trabajo-LuisMiguelGomila.img` | 02:03:05 | 53.687.091.200 B | `dfdfba2231e3fa409676b1b737474288` OK | `f476a81089a10f9d5393aa8c2f8bbccdb87f7d3c` OK | `66d6ee7a61ea7a986e8f6bb54b9986f79d95b5a0278bef86678ed42ace320d9b` OK | **INTACTA** |
 
 - Fin: 02:26:52 (+01:00).
-- **Qué salió:** en los dos ficheros, los tres hashes son idénticos a los calculados el 04/12/2026 al recibir la imagen y hacer la copia. El script vuelve a avisar en amarillo de que el MD5 y el SHA-256 difieren de los anotados por Alan; son las dos erratas ya explicadas en la sección 0, no un cambio.
-- **Conclusión:** ni la maestra ni mi copia de trabajo han cambiado durante el análisis (del 04/12/2026 al 12/12/2026). La evidencia se ha preservado y la cadena de custodia se cierra sin incidencias. Línea para el registro de custodia: cierre del custodio y de la copia de Luis Miguel Gomila Domínguez, 12/12/2026 de 01:40:09 a 02:26:52 (+01:00), hashes anteriores, resultado "coinciden con los de recepción".
+- **Qué salió:** en los dos ficheros, los tres hashes son idénticos a los calculados el 04/12/2026 al comprobar la imagen y hacer la copia. El script vuelve a avisar en amarillo de que el MD5 y el SHA-256 difieren de los anotados por Alan; son las dos erratas ya explicadas en la sección 0, no un cambio.
+- **Conclusión:** ni la maestra ni mi copia de trabajo han cambiado durante el análisis (del 04/12/2026 al 12/12/2026). La evidencia se ha preservado. Los cierres de las copias de los compañeros los recojo en el registro de custodia: Pablo el 11/12/2026, Gonzalo el 14/12/2026 y Natalia el 16/12/2026. Línea para el registro de custodia: cierre del custodio y de la copia de Luis Miguel Gomila Domínguez, 12/12/2026 de 01:40:09 a 02:26:52 (+01:00), hashes anteriores, resultado "coinciden con los de recepción".
 - Captura: `p0-cierre-custodia-lmg.png`. En la captura el texto de los avisos amarillos del SHA-256 sale partido por el ancho de la ventana ("errata … entada"), pero se lee completo en el transcript.
 
   ![p0-cierre-custodia-lmg.png](../capturas/luismi/p0-cierre-custodia-lmg.png)
