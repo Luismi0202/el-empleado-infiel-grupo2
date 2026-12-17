@@ -366,29 +366,23 @@ Captura del 11/12/2026 17:41 (Europe/Madrid): nodo Web Search, "barsa" en google
 
 ![Nodo Web Search: "barsa" en google.com con Opera 2023-02-21 14:13:47 CET](../capturas/capturas_gonzalo/p5-web-search-barsa-youtube-operA.png)
 
-4. 11/12/2026 17:44 — nodo **Web History (496)**, filas de `places.sqlite` (Firefox): `bersha.com/es/h-woman.html` 2023-02-22 15:41:16 CET con Title "Ropa, Zapatos y Accessorios de Mujer | Bershka España" y referrer de afiliación (tradedoubler/donkeydeal).
+4. 11/12/2026 17:45–17:46 — mismo nodo: `cine24h.net/movie/trabajo-basura/` 2023-02-22 15:29:41 CET con Title "Trabajo Basura (Office Space) – CINE24H | PELICULAS Y SERIES ONLINE GRATIS FULL HD 2023" y referrer `google.com` y `rebellemulele.org/foro/filmoteca-ficcion/tema3105.html` 15:29:37 CET con Title "Trabajo basura (Mike Judge, 1999) : Filmoteca de ficción". Las demás filas de la captura no tienen que ver con el encargo y no se describen.
 
-Captura del 11/12/2026 17:44 (Europe/Madrid): nodo Web History, bersha.com con referrer de afiliación (22/02 15:41:16 CET).
+Captura del 11/12/2026 17:45–17:46 (Europe/Madrid): nodo Web History, cine24h.net "Trabajo Basura (Office Space)" (15:29:41 CET).
 
-![Nodo Web History (496): places.sqlite Firefox con bersha.com "Ropa, Zapatos y Accessorios de Mujer | Bershka España" 2023-02-22 15:41:16 CET y afiliación tradedoubler](../capturas/capturas_gonzalo/p5-web-history-bershka-firefox.png)
-
-5. 11/12/2026 17:45–17:46 — mismo nodo: `cine24h.net/movie/trabajo-basura/` 2023-02-22 15:29:41 CET con Title "Trabajo Basura (Office Space) – CINE24H | PELICULAS Y SERIES ONLINE GRATIS FULL HD 2023" y referrer `google.com`; `rebellemulele.org/foro/filmoteca-ficcion/tema3105.html` 15:29:37 CET con Title "Trabajo basura (Mike Judge, 1999) : Filmoteca de ficción"; y filas de `amazon.es` 15:31:48–15:31:54 CET.
-
-Captura del 11/12/2026 17:45–17:46 (Europe/Madrid): nodo Web History, cine24h.net "Trabajo Basura (Office Space)" (15:29:41 CET) y filas de amazon.es.
-
-![Nodo Web History: cine24h.net/movie/trabajo-basura "PELICULAS Y SERIES ONLINE GRATIS FULL HD 2023" 2023-02-22 15:29:41 CET con referrer google; filas amazon.es](../capturas/capturas_gonzalo/p5-web-history-cine24h-trabajo-basura.png)
+![Nodo Web History: cine24h.net/movie/trabajo-basura "PELICULAS Y SERIES ONLINE GRATIS FULL HD 2023" 2023-02-22 15:29:41 CET con referrer google](../capturas/capturas_gonzalo/p5-web-history-cine24h-trabajo-basura.png)
 
 Captura del 11/12/2026 17:45–17:46 (Europe/Madrid): nodo Web History, rebellemulele.org filmoteca (15:29:37 CET).
 
 ![Nodo Web History: rebellemulele.org filmoteca "Trabajo basura (Mike Judge, 1999)" 2023-02-22 15:29:37 CET con referrer google](../capturas/capturas_gonzalo/p5-web-history-rebellemulele-filmoteca.png)
 
-6. 11/12/2026 17:47 — mismo nodo: `sport.es/es/noticias/barca/momento-clave…` 2023-02-22 17:26:50 CET con Title "Lesión Dembélé | Momento clave para la vuelta de Dembélé" (Opera); más `sport.es` 17:31:15, "dybala-queda…" 17:27:02 y "neymar-juega…" 17:30:30 CET.
+5. 11/12/2026 17:47 — mismo nodo: `sport.es/es/noticias/barca/momento-clave…` 2023-02-22 17:26:50 CET con Title "Lesión Dembélé | Momento clave para la vuelta de Dembélé" (Opera); más `sport.es` 17:31:15, "dybala-queda…" 17:27:02 y "neymar-juega…" 17:30:30 CET.
 
 Captura del 11/12/2026 17:47 (Europe/Madrid): nodo Web History, sport.es/barca "Lesión Dembélé" (17:26:50 CET) y más filas del barça.
 
 ![Nodo Web History: sport.es/es/noticias/barca "Lesión Dembélé | Momento clave para la vuelta de Dembélé" 2023-02-22 17:26:50 CET; dybala, neymar y sport.es](../capturas/capturas_gonzalo/p5-web-history-sport-es-barca.png)
 
-7. 11/12/2026 17:48–17:54 — mismo nodo: `youtube.com/watch` de rock en Opera: "Back in Black - AC/DC (Sub Español)" 2023-02-22 15:11:34 CET; "R.E.M. - Losing My Religion - Subtitulada en español e inglés" 16:23:47 CET; y la cadena de vídeos 15:11–16:36 CET (results?search_query=rock…, Bon Jovi, Pink Floyd, Metallica, Dream, Oasis, BLACK…, The Cr…, Kiss-R…, Green…, Run To…, LED ZE…).
+6. 11/12/2026 17:48–17:54 — mismo nodo: `youtube.com/watch` de rock en Opera: "Back in Black - AC/DC (Sub Español)" 2023-02-22 15:11:34 CET; "R.E.M. - Losing My Religion - Subtitulada en español e inglés" 16:23:47 CET; y la cadena de vídeos 15:11–16:36 CET (results?search_query=rock…, Bon Jovi, Pink Floyd, Metallica, Dream, Oasis, BLACK…, The Cr…, Kiss-R…, Green…, Run To…, LED ZE…).
 
 Captura del 11/12/2026 17:48–17:54 (Europe/Madrid): nodo Web History, youtube.com/watch "R.E.M. - Losing My Religion" (16:23:47 CET) y cadena de rock.
 
@@ -398,43 +392,36 @@ Captura del 11/12/2026 17:48–17:54 (Europe/Madrid): nodo Web History, youtube.
 
 ![Nodo Web History: youtube.com/watch "Back in Black - AC/DC (Sub Español)" 2023-02-22 15:11:34 CET con Opera; results?search_query=rock](../capturas/capturas_gonzalo/p5-web-history-youtube-acdc-operA.png)
 
-8. 11/12/2026 17:55 — mismo nodo: `btcdirect.eu/es-es/bitcoin-wallet` 2023-02-22 14:59:06 CET con Title "Bitcoin wallet - Crear cuenta bitcoin - Elige tu monedero | BTC Direct" y búsqueda `google.com` "bitcoin" 14:59:03 CET (Opera).
+7. 11/12/2026 17:55 — mismo nodo: `btcdirect.eu/es-es/bitcoin-wallet` 2023-02-22 14:59:06 CET con Title "Bitcoin wallet - Crear cuenta bitcoin - Elige tu monedero | BTC Direct" y búsqueda `google.com` "bitcoin" 14:59:03 CET (Opera).
 
 Captura del 11/12/2026 17:55 (Europe/Madrid): nodo Web History, btcdirect.eu "Bitcoin wallet - BTC Direct" (14:59:06 CET).
 
 ![Nodo Web History: btcdirect.eu/es-es/bitcoin-wallet "Bitcoin wallet - BTC Direct" 2023-02-22 14:59:06 CET con Opera](../capturas/capturas_gonzalo/p5-web-history-btcdirect-bitcoin.png)
 
-9. 11/12/2026 17:59 — mismo nodo, filas de `places.sqlite` (Firefox): `amazon.es/Elements-Desktop-WDBWLG…` 2023-02-22 15:33:18 CET con Title "Western Digital Elements - Disco duro externo de sobremesa de 10 TB con USB 3.0, Color Negro : Amazon.es: Informática"; "Seagate-Touch-Negro" 15:33:28 y "Seagate-Expansion-STKP100…" 15:33:40 CET; búsquedas internas `amazon.es/s?k=discos+duros+10tb` 15:31:54 CET.
-
-Captura del 11/12/2026 17:59 (Europe/Madrid): nodo Web History, amazon.es discos duros externos (WD Elements 10 TB y Seagate; 15:31–15:33 CET).
-
-![Nodo Web History: amazon.es "Western Digital Elements - Disco duro externo 10 TB" 2023-02-22 15:33:18 CET y Seagate Touch/Expansion; búsqueda "discos duros + 10tb"](../capturas/capturas_gonzalo/p5-web-history-amazon-discos-duros.png)
-
-10. 11/12/2026 18:00 — nodo Web Search: `youtube.com` "spider cule" **2023-02-21 14:29:31 CET** (Opera).
+8. 11/12/2026 18:00 — nodo Web Search: `youtube.com` "spider cule" **2023-02-21 14:29:31 CET** (Opera).
 
 Captura del 11/12/2026 18:00 (Europe/Madrid): nodo Web Search, "spider cule" (Opera, 21/02 14:29:31 CET).
 
 ![Nodo Web Search: "spider cule" youtube.com Opera 2023-02-21 14:29:31 CET](../capturas/capturas_gonzalo/p5-web-search-spidercule-rock-classic.png)
 
-11. 11/12/2026 19:33 — nodo **Web History (496)**, filas del `History` de Opera, cadena del 21/02: `youtube.com/results?search_query=spide…` 2023-02-21 14:29:31 CET (Title "spider cule -"), canal `youtube.com/@SpiderCule` 14:29:35 CET y la fila `youtube.com/watch?v=gqAlDkFmcKA…` **2023-02-21 14:29:54 CET** con Title ""ME HE PERDIDO SOLO 10 PARTIDOS DEL BARÇA EN MI VIDA"| ENTREVISTA A ZERF - YouTube" (Visit Details: Domain `youtube.com`, Program Name Opera); más `youtube.com/watch?v=FdwjXMJlc6k…` y `youtube.com/watch?v=7BbEkLrPX08…` 16:07:08 CET (Titles "ILAIX MORI…", referrer el vídeo del barça) y `youtube.com/watch?v=RxtTBto_cHzg…` 16:28:09 CET (Title "ENTREVISTA"); y `https://www.youtube.com/` 2023-02-22 15:11:07 CET.
+9. 11/12/2026 19:33 — nodo **Web History (496)**, filas del `History` de Opera, cadena del 21/02: `youtube.com/results?search_query=spide…` 2023-02-21 14:29:31 CET (Title "spider cule -"), canal `youtube.com/@SpiderCule` 14:29:35 CET y la fila `youtube.com/watch?v=gqAlDkFmcKA…` **2023-02-21 14:29:54 CET** con Title ""ME HE PERDIDO SOLO 10 PARTIDOS DEL BARÇA EN MI VIDA"| ENTREVISTA A ZERF - YouTube" (Visit Details: Domain `youtube.com`, Program Name Opera); más `youtube.com/watch?v=FdwjXMJlc6k…` y `youtube.com/watch?v=7BbEkLrPX08…` 16:07:08 CET (Titles "ILAIX MORI…", referrer el vídeo del barça) y `youtube.com/watch?v=RxtTBto_cHzg…` 16:28:09 CET (Title "ENTREVISTA"); y `https://www.youtube.com/` 2023-02-22 15:11:07 CET.
 
 Captura del 11/12/2026 19:33 (Europe/Madrid): nodo Web History, cadena del 21/02 (Opera): búsqueda "spider cule", canal @SpiderCule y el vídeo "ME HE PERDIDO SOLO 10 PARTIDOS DEL BARÇA EN MI VIDA | ENTREVISTA A ZERF".
 
 ![Nodo Web History (496): cadena del 21/02 con Opera — búsqueda "spider cule" (14:29:31), canal @SpiderCule (14:29:35) y visionado "ME HE PERDIDO SOLO 10 PARTIDOS DEL BARÇA EN MI VIDA | ENTREVISTA A ZERF" (14:29:54 CET); más ILAIX MORI (16:07) y ENTREVISTA (16:28)](../capturas/capturas_gonzalo/p5-web-history-youtube-barca-zeref-operA.png)
 
--**Qué salió**: en los historiales de Opera y Firefox de Richard hay actividad personal dentro de la ventana laboral (lunes a viernes, 09:00–18:00, Europe/Madrid) en las tres categorías que pregunta el cliente: **fútbol** (búsqueda "barsa" el 21/02 14:13, el vídeo del barça y "spider cule" en YouTube el 21/02 14:29–16:28, y sport.es con Dembélé, Dybala y Neymar el 22/02 17:26–17:31); **rock** (búsquedas "rock songs" y "rock playlist" el 22/02 15:11 y vídeos de YouTube de AC/DC, Bon Jovi, Pink Floyd, Metallica, Oasis y R.E.M. ese mismo día de 15:11 a 16:36); y **películas** (búsqueda "trabajo basura español download" el 22/02 15:29 y las webs cine24h.net y rebellemulele.org con "Trabajo basura / Office Space"). Además hay otras cosas personales dentro de esa ventana: Amazon (discos duros de 10 TB, 15:31–15:33), Bershka (15:41) y el monedero bitcoin de BTC Direct (14:59). Los días que cuentan son el 21/02 (martes) y el 22/02 (miércoles), los dos laborables.
+-**Qué salió**: en los historiales de Opera y Firefox de Richard hay actividad personal dentro de la ventana laboral (lunes a viernes, 09:00–18:00, Europe/Madrid) en las tres categorías que pregunta el cliente: **fútbol** (búsqueda "barsa" el 21/02 14:13, el vídeo del barça y "spider cule" en YouTube el 21/02 14:29–16:28, y sport.es con Dembélé, Dybala y Neymar el 22/02 17:26–17:31); **rock** (búsquedas "rock songs" y "rock playlist" el 22/02 15:11 y vídeos de YouTube de AC/DC, Bon Jovi, Pink Floyd, Metallica, Oasis y R.E.M. ese mismo día de 15:11 a 16:36); y **películas** (búsqueda "trabajo basura español download" el 22/02 15:29 y las webs cine24h.net y rebellemulele.org con "Trabajo basura / Office Space"). También está la web del monedero bitcoin de BTC Direct (14:59), que se usa en P8. Los días que cuentan son el 21/02 (martes) y el 22/02 (miércoles), los dos laborables.
 
 -**Cronología de lo que vio Richard** (horas de la evidencia, Europe/Madrid, solo lo que cae dentro de lunes a viernes 09:00–18:00):
 - 21/02/2023 14:13–16:28 CET — "barsa" en google, "spider cule" y el vídeo "ME HE PERDIDO SOLO 10 PARTIDOS DEL BARÇA EN MI VIDA | ENTREVISTA A ZERF" en YouTube (14:29:31, 14:29:54), y el resto de vídeos del barça hasta las 16:28 (Opera).
 - 22/02/2023 14:59 CET — "bitcoin" en google y la web `btcdirect.eu` (Opera).
 - 22/02/2023 15:11–16:36 CET — "rock songs" y "rock playlist" y una cadena de vídeos de rock: AC/DC "Back in Black" (15:11:34), Bon Jovi, Pink Floyd, Metallica, Oasis y R.E.M. "Losing My Religion" (16:23:47) (Opera).
 - 22/02/2023 15:29 CET — "trabajo basura español download" en google y las webs `rebellemulele.org` y `cine24h.net` con la película "Trabajo Basura" (Firefox).
-- 22/02/2023 15:31–15:41 CET — Amazon (discos duros WD Elements de 10 TB y Seagate) y Bershka (Firefox).
 - 22/02/2023 17:26–17:31 CET — fútbol: `sport.es` con Dembélé, Dybala y Neymar (Opera).
 
--**Conclusión**: sí. Tomando el horario laboral que acordamos en el grupo, lunes a viernes de 09:00 a 18:00 (Europe/Madrid), el equipo se usó para cosas personales dentro de esa ventana los días 21/02 (mar) y 22/02 (mié) de 2023 (21/02 14:13–16:28 y 22/02 14:59–17:31 CET, los dos días laborables y dentro de las 09:00–18:00): fútbol (barça/barsa, el vídeo "ME HE PERDIDO SOLO 10 PARTIDOS DEL BARÇA EN MI VIDA | ENTREVISTA A ZERF" el 21/02 y sport.es el 22/02), rock (YouTube: AC/DC, R.E.M., playlist de rock) y películas (cine24h.net y rebellemulele.org con "Trabajo basura / Office Space"), además de Amazon, Bershka y BTC Direct.
+-**Conclusión**: sí. Tomando el horario laboral que acordamos en el grupo, lunes a viernes de 09:00 a 18:00 (Europe/Madrid), el equipo se usó para cosas personales dentro de esa ventana los días 21/02 (mar) y 22/02 (mié) de 2023 (21/02 14:13–16:28 y 22/02 14:59–17:31 CET, los dos días laborables y dentro de las 09:00–18:00): fútbol (barça/barsa, el vídeo "ME HE PERDIDO SOLO 10 PARTIDOS DEL BARÇA EN MI VIDA | ENTREVISTA A ZERF" el 21/02 y sport.es el 22/02), rock (YouTube: AC/DC, R.E.M., playlist de rock) y películas (cine24h.net y rebellemulele.org con "Trabajo basura / Office Space").
 
--**Segunda fuente**: cada categoría la tengo por dos artefactos del mismo perfil: los términos del nodo **Web Search** (Opera `History`: "rock songs"/"rock playlist"/"barsa"/"spider cule"; Firefox `places.sqlite`: "trabajo basura español download") y las URLs del nodo **Web History** (`youtube.com/watch` AC/DC y R.E.M., `sport.es/es/noticias/barca`, `cine24h.net` y `rebellemulele.org`, `amazon.es` y `bersha.com`). Las búsquedas "rock songs/rock playlist" y la cadena de vídeos de rock son lo mismo visto por dos artefactos; "barsa" y "spider cule" con las noticias de sport.es y el vídeo del barça es igual, así que el fútbol me sale por tres fuentes; y "trabajo basura español download" con cine24h.net y rebellemulele es igual. Amazon y Bershka solo están en Web History, por eso las cito como uso personal extra y no como categoría corroborada por dos.
+-**Segunda fuente**: cada categoría la tengo por dos artefactos del mismo perfil: los términos del nodo **Web Search** (Opera `History`: "rock songs"/"rock playlist"/"barsa"/"spider cule"; Firefox `places.sqlite`: "trabajo basura español download") y las URLs del nodo **Web History** (`youtube.com/watch` AC/DC y R.E.M., `sport.es/es/noticias/barca`, `cine24h.net` y `rebellemulele.org`). Las búsquedas "rock songs/rock playlist" y la cadena de vídeos de rock son lo mismo visto por dos artefactos; "barsa" y "spider cule" con las noticias de sport.es y el vídeo del barça es igual, así que el fútbol me sale por tres fuentes; y "trabajo basura español download" con cine24h.net y rebellemulele es igual.
 
 -**Errores y callejones sin salida**: no hay que confundir Web Search (80, los términos) con Web History (496, las URLs), son artefactos distintos sobre los mismos ficheros de historial. El horario laboral lo tomo como el que acordamos en el grupo, lunes a viernes de 09:00 a 18:00 (Europe/Madrid); en los historiales hay más actividad personal en otras horas, pero como cae fuera de esa ventana la he dejado aparte y no la uso en esta pregunta.
 
