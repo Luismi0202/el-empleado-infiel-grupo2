@@ -25,7 +25,18 @@ En este anexo hay **una ficha por cada hallazgo** que usamos en el [informe](inf
 Si un hallazgo lo encontraron los cuatro, pone **Todos**.
 
 - **Zona horaria:** todas las horas están en **hora de Madrid, CET (UTC+1)**, la zona del propio portátil (H-02). El visor de registro de Autopsy da las horas de las claves en UTC: ya están pasadas a CET (+1 h).
-- **Rutas:** empiezan por la partición de Windows de la imagen, `vol_vol3`. En Autopsy la ruta completa es `/img_traidor.img/vol_vol3/...`.
+- **Rutas:** cada ficha da dos rutas del mismo artefacto:
+  - **Ruta en Autopsy:** dónde se encuentra dentro de la imagen. En Autopsy se llega por **Data Sources → (fuente de datos del integrante) → `vol_vol3` → ...**. `vol_vol3` es la partición de Windows del portátil.
+  - **Ruta en Windows:** dónde estaba en el portátil de Richard. `vol_vol3` es su unidad **`C:`**; por ejemplo, `vol_vol3/Users/Richard/NTUSER.DAT` es `C:\Users\Richard\NTUSER.DAT`.
+  - Si es una **clave del registro**, la flecha (→) separa el fichero del registro (`SYSTEM`, `SOFTWARE`, `SAM` o `NTUSER.DAT`) de la clave que hay dentro. En Windows esas claves se ven como `HKLM\SYSTEM\...`, `HKLM\SOFTWARE\...`, `HKLM\SAM\...` y, las del `NTUSER.DAT` de Richard, como `HKCU\...`.
+  - La **fuente de datos** tiene un nombre distinto en el caso de cada integrante (es el nombre de su copia de trabajo):
+
+    | Integrante | Fuente de datos en Autopsy | Ruta completa en Autopsy |
+    |---|---|---|
+    | LMGD | `traidor-trabajo-LuisMiguelGomila.img` | `/img_traidor-trabajo-LuisMiguelGomila.img/vol_vol3/...` |
+    | POR | `traidor.img` | `/img_traidor.img/vol_vol3/...` |
+    | NAP | `traidor.img` | `/img_traidor.img/vol_vol3/...` |
+    | GGV | `traidor.img_1` | `traidor.img_1` → `vol_vol3/...` |
 - **Datos privados:** lo que no tiene que ver con el encargo no se describe y en las capturas está difuminado. Aquí no se escriben la cifra del sueldo, la contraseña, el enlace de Google Drive ni la dirección bitcoin.
 
 ## Índice
@@ -82,7 +93,8 @@ Si un hallazgo lo encontraron los cuatro, pone **Todos**.
 |---|---|
 | **Pregunta** | P1 |
 | **Encontrado por** | Todos |
-| **Ruta** | La propia imagen `traidor.img` (maestra del custodio) y la copia de trabajo de cada integrante |
+| **Ruta en Autopsy** | La propia imagen: fuente de datos de cada integrante (ver "Antes de leer") |
+| **Ruta en Windows** | No aplica: es la imagen del disco entero |
 | **Contenido** | Los cuatro calculamos los tres hashes con PowerShell `Get-FileHash` y nos dan **lo mismo**. Frente a los de Alan, **el SHA-1 coincide** y el MD5 y el SHA-256 fallan **solo en un carácter** (ver tabla de abajo). Alan los apuntó **a mano**, y son caracteres que se confunden fácilmente al escribir (8 y 0; b y 6). Si la imagen hubiera cambiado, los tres hashes serían totalmente distintos, no solo un carácter. Son **erratas al apuntarlos a mano**. Lo confirman Autopsy (Data Source Integrity, LMGD y POR) y `certutil` (NAP). Al cerrar el análisis, todos repetimos los hashes y siguen iguales. |
 | **Tamaño** | 53.687.091.200 bytes |
 | **Hash** | MD5 `dfdfba2231e3fa409676b1b737474288` · SHA-1 `f476a81089a10f9d5393aa8c2f8bbccdb87f7d3c` · SHA-256 `66d6ee7a61ea7a986e8f6bb54b9986f79d95b5a0278bef86678ed42ace320d9b` |
@@ -115,7 +127,8 @@ Un hash cambia por completo si cambia un solo bit de la imagen. Que solo falle u
 |---|---|
 | **Pregunta** | Preparación (para poner bien todas las horas) |
 | **Encontrado por** | Todos |
-| **Ruta** | `vol_vol3/Windows/System32/config/SYSTEM` → `Select` y `ControlSet001\Control\TimeZoneInformation` |
+| **Ruta en Autopsy** | `vol_vol3/Windows/System32/config/SYSTEM` → claves `Select` y `ControlSet001\Control\TimeZoneInformation` |
+| **Ruta en Windows** | `C:\Windows\System32\config\SYSTEM` → `HKLM\SYSTEM\Select` y `HKLM\SYSTEM\ControlSet001\Control\TimeZoneInformation` |
 | **Contenido** | `Select\Current = 1`: la configuración activa es ControlSet001. `TimeZoneKeyName = Romance Standard Time` y `Bias = -60`: **hora de Madrid, CET (UTC+1)** en invierno. |
 | **Fechas** | Última escritura de la clave: 20/02/2023 19:27:25 CET |
 | **Fichero SYSTEM** | 11.272.192 bytes · M 22/02/2023 23:00:00 · A 22/02/2023 23:00:00 · C 20/02/2023 19:26:47 · B 07/12/2019 10:03:44 · MD5 `03ae51ef17bee4f25106a0340cc63f15` · SHA-256 `24c2c01337a9f6b4101ff872c619b5a3534bce4eae97a61f376a072d3c307438` (captura de NAP en H-08) |
@@ -138,7 +151,8 @@ Un hash cambia por completo si cambia un solo bit de la imagen. Que solo falle u
 |---|---|
 | **Pregunta** | P2 |
 | **Encontrado por** | Todos |
-| **Ruta** | Nodo OS Accounts de Autopsy y `vol_vol3/Windows/System32/config/SAM` → `SAM\Domains\Account\Users` y `Users\Names` |
+| **Ruta en Autopsy** | Nodo OS Accounts y `vol_vol3/Windows/System32/config/SAM` → claves `SAM\Domains\Account\Users` y `SAM\Domains\Account\Users\Names` |
+| **Ruta en Windows** | `C:\Windows\System32\config\SAM` → `HKLM\SAM\SAM\Domains\Account\Users` y `HKLM\SAM\SAM\Domains\Account\Users\Names` |
 | **Contenido** | Cuenta local **`richard`**, SID `S-1-5-21-1553725313-1940681398-2383738127-1001` (RID 1001), carpeta `C:\Users\Richard`, grupo Administradores. Es la única cuenta de usuario activa: las demás (Administrador, Invitado, defaultuser0...) están deshabilitadas. Se creó el **20/02/2023 a las 19:33:00** (Registry Explorer, LMGD; y clave `Names\Richard`, GGV). |
 | **Fechas** | Clave `Names\Richard`: 20/02/2023 19:33:00 CET |
 | **Fichero SAM** | 65.536 bytes · M 22/02/2023 22:58:05 · A 22/02/2023 23:00:00 · C 20/02/2023 19:26:45 · B 07/12/2019 10:03:44 · MD5 `b917d300b72f703c8514a84e97bfed8f` · SHA-256 `a8ac7a03b32c286bac33a8e943a90b599fd2fc08d97f940a13bdcc9dde058795` |
@@ -157,7 +171,8 @@ Un hash cambia por completo si cambia un solo bit de la imagen. Que solo falle u
 |---|---|
 | **Pregunta** | P2 |
 | **Encontrado por** | Todos |
-| **Ruta** | `vol_vol3/Windows/System32/config/SAM` → `SAM\Domains\Account\Users\000003E9` (0x3E9 = 1001) |
+| **Ruta en Autopsy** | `vol_vol3/Windows/System32/config/SAM` → clave `SAM\Domains\Account\Users\000003E9` (0x3E9 = 1001) |
+| **Ruta en Windows** | `C:\Windows\System32\config\SAM` → `HKLM\SAM\SAM\Domains\Account\Users\000003E9` |
 | **Contenido** | En el valor `F`, los bytes 8 a 15 (`6A 1C 1E 4C C5 46 D9 01`) guardan el último inicio de sesión: **22/02/2023 14:55:18 CET**. Registry Explorer (LMGD) da la misma hora y 16 inicios de sesión. La clave se escribió a esa misma hora, porque Windows la actualiza en cada inicio. |
 | **Fechas** | Última escritura de `000003E9`: 22/02/2023 14:55:18 CET |
 | **Tamaño y hash** | Los del fichero SAM (ver H-03) |
@@ -176,7 +191,8 @@ Un hash cambia por completo si cambia un solo bit de la imagen. Que solo falle u
 |---|---|
 | **Pregunta** | P2 |
 | **Encontrado por** | Todos |
-| **Ruta** | `vol_vol3/Users/Richard/NTUSER.DAT` |
+| **Ruta en Autopsy** | `vol_vol3/Users/Richard/NTUSER.DAT` |
+| **Ruta en Windows** | `C:\Users\Richard\NTUSER.DAT` |
 | **Contenido** | Es el registro personal del usuario. Se crea a la vez que la cuenta (19:33:01) y se guarda por última vez al **cerrar la sesión (22/02/2023 22:56:41)**. Su propietario es el SID que acaba en `-1001` (GGV). |
 | **Fechas** | M 22/02/2023 22:56:41 · A 22/02/2023 22:56:41 · C 20/02/2023 19:33:01 · B 20/02/2023 19:33:01 (CET) |
 | **Tamaño** | 1.310.720 bytes |
@@ -196,7 +212,8 @@ Un hash cambia por completo si cambia un solo bit de la imagen. Que solo falle u
 |---|---|
 | **Pregunta** | P2 |
 | **Encontrado por** | LMGD, POR |
-| **Ruta** | `vol_vol3/Windows/System32/config/SOFTWARE` → `Microsoft\Windows NT\CurrentVersion\ProfileList\S-1-5-21-1553725313-1940681398-2383738127-1001` |
+| **Ruta en Autopsy** | `vol_vol3/Windows/System32/config/SOFTWARE` → clave `Microsoft\Windows NT\CurrentVersion\ProfileList\S-1-5-21-1553725313-1940681398-2383738127-1001` |
+| **Ruta en Windows** | `C:\Windows\System32\config\SOFTWARE` → `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList\S-1-5-21-1553725313-1940681398-2383738127-1001` |
 | **Contenido** | `ProfileImagePath = C:\Users\Richard`. `LocalProfileLoadTime` = **22/02/2023 14:55:18** (entrada, igual que la SAM). `LocalProfileUnloadTime` = **22/02/2023 22:56:41** (salida, igual que `NTUSER.DAT`). |
 | **Fechas** | Última escritura de la clave: 22/02/2023 22:56:41 CET |
 | **Tamaño y hash** | Fichero SOFTWARE: ver H-09 |
@@ -213,7 +230,8 @@ Un hash cambia por completo si cambia un solo bit de la imagen. Que solo falle u
 |---|---|
 | **Pregunta** | P2 (tercera fuente) y P7 |
 | **Encontrado por** | NAP, GGV |
-| **Ruta** | `vol_vol3/Windows/System32/winevt/Logs/Security.evtx` |
+| **Ruta en Autopsy** | `vol_vol3/Windows/System32/winevt/Logs/Security.evtx` |
+| **Ruta en Windows** | `C:\Windows\System32\winevt\Logs\Security.evtx` |
 | **Contenido** | NAP extrajo el fichero y filtró los eventos **4624** (inicio de sesión) de `richard` con PowerShell `Get-WinEvent`. El último es el **22/02/2023 a las 14:55:18**, tipo 2 (en el propio equipo): igual que la SAM. La lista de inicios se usa también en H-28. GGV documentó los metadatos y el hash del fichero. |
 | **Fechas** | M 22/02/2023 22:59:59 · A 22/02/2023 22:59:59 · C 22/02/2023 22:59:59 · B 20/02/2023 19:27:39 (CET) |
 | **Tamaño** | 5.312.512 bytes |
@@ -235,7 +253,8 @@ Un hash cambia por completo si cambia un solo bit de la imagen. Que solo falle u
 |---|---|
 | **Pregunta** | P3 |
 | **Encontrado por** | Todos |
-| **Ruta** | Operating System Information de Autopsy y `vol_vol3/Windows/System32/config/SYSTEM` → `ControlSet001\Control\ComputerName\ComputerName` |
+| **Ruta en Autopsy** | Nodo Operating System Information y `vol_vol3/Windows/System32/config/SYSTEM` → clave `ControlSet001\Control\ComputerName\ComputerName` |
+| **Ruta en Windows** | `C:\Windows\System32\config\SYSTEM` → `HKLM\SYSTEM\ControlSet001\Control\ComputerName\ComputerName` |
 | **Contenido** | `ComputerName = LADRONERA`. Autopsy saca lo mismo, con arquitectura AMD64 (64 bits) y propietario Richard. |
 | **Fechas** | Última escritura de la clave: 22/02/2023 14:53:33 CET (al arrancar) |
 | **Tamaño y hash** | Fichero SYSTEM: ver H-02 |
@@ -254,7 +273,8 @@ Un hash cambia por completo si cambia un solo bit de la imagen. Que solo falle u
 |---|---|
 | **Pregunta** | P3 |
 | **Encontrado por** | Todos |
-| **Ruta** | `vol_vol3/Windows/System32/config/SOFTWARE` → `Microsoft\Windows NT\CurrentVersion` |
+| **Ruta en Autopsy** | `vol_vol3/Windows/System32/config/SOFTWARE` → clave `Microsoft\Windows NT\CurrentVersion` |
+| **Ruta en Windows** | `C:\Windows\System32\config\SOFTWARE` → `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion` |
 | **Contenido** | **Windows 10 Pro Education N**, versión **22H2** (`DisplayVersion`), compilación **19045.2604** (`CurrentBuild` + `UBR`). Propietario: Richard. **Instalado el 20/02/2023 a las 19:30:01** (`InstallDate` e `InstallTime`). `ReleaseId = 2009` es un valor antiguo que Windows ya no actualiza: vale `DisplayVersion`. |
 | **Fechas** | Última escritura de la clave: 22/02/2023 22:58:20 CET |
 | **Fichero SOFTWARE** | 72.351.744 bytes · M 22/02/2023 23:00:00 · A 22/02/2023 23:00:00 · C 20/02/2023 19:26:48 · B 07/12/2019 10:03:44 · MD5 `9600d7ab5a46cbecfb0f157be1522ca0` · SHA-256 `916bdc88020b29b4e3b822e4aba928b54e774832e738e06ac088406b2e9a331d` |
@@ -277,7 +297,8 @@ Un hash cambia por completo si cambia un solo bit de la imagen. Que solo falle u
 |---|---|
 | **Pregunta** | P4 |
 | **Encontrado por** | Todos |
-| **Ruta** | USB Device Attached de Autopsy y `vol_vol3/Windows/System32/config/SYSTEM` → `ControlSet001\Enum\USBSTOR\Disk&Ven_Kingston&Prod_DataTraveler_3.0&Rev_\002618525C8EF0B0E87D2853&0` (y `Enum\USB\VID_0951&PID_1666`) |
+| **Ruta en Autopsy** | Nodo USB Device Attached y `vol_vol3/Windows/System32/config/SYSTEM` → claves `ControlSet001\Enum\USBSTOR\Disk&Ven_Kingston&Prod_DataTraveler_3.0&Rev_\002618525C8EF0B0E87D2853&0` y `ControlSet001\Enum\USB\VID_0951&PID_1666` |
+| **Ruta en Windows** | `C:\Windows\System32\config\SYSTEM` → `HKLM\SYSTEM\ControlSet001\Enum\USBSTOR\Disk&Ven_Kingston&Prod_DataTraveler_3.0&Rev_\002618525C8EF0B0E87D2853&0` y `HKLM\SYSTEM\ControlSet001\Enum\USB\VID_0951&PID_1666` |
 | **Contenido** | Memoria **Kingston DataTraveler 3.0**, número de serie **002618525C8EF0B0E87D2853**. En `Properties`: **primera conexión 20/02/2023 21:09:49** (0064 y 0065) y **última conexión 22/02/2023 01:27:42** (0066). La desconexión (0067) está vacía. Las otras dos entradas de Autopsy (ROOT_HUB30 y VirtualBox USB Tablet) no son memorias. |
 | **Fechas** | Última escritura de la clave USBSTOR: 20/02/2023 21:09:49 CET |
 | **Tamaño y hash** | Fichero SYSTEM: ver H-02 |
@@ -296,7 +317,8 @@ Un hash cambia por completo si cambia un solo bit de la imagen. Que solo falle u
 |---|---|
 | **Pregunta** | P4 |
 | **Encontrado por** | Todos |
-| **Ruta** | `vol_vol3/Windows/System32/config/SYSTEM` → `MountedDevices` y `vol_vol3/Users/Richard/NTUSER.DAT` → `Software\Microsoft\Windows\CurrentVersion\Explorer\MountPoints2` |
+| **Ruta en Autopsy** | `vol_vol3/Windows/System32/config/SYSTEM` → clave `MountedDevices` y `vol_vol3/Users/Richard/NTUSER.DAT` → clave `Software\Microsoft\Windows\CurrentVersion\Explorer\MountPoints2` |
+| **Ruta en Windows** | `C:\Windows\System32\config\SYSTEM` → `HKLM\SYSTEM\MountedDevices` y `C:\Users\Richard\NTUSER.DAT` → `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\MountPoints2` (HKCU es el registro del usuario richard) |
 | **Contenido** | `\DosDevices\E:` y el volumen `{6ea50e59-b155-11ed-bd23-080027a836fe}` apuntan a la Kingston con el mismo número de serie: **el USB era la unidad E:**. Ese volumen aparece en `MountPoints2` del `NTUSER.DAT` de Richard: **se montó en su sesión**. |
 | **Fechas** | MountedDevices: 20/02/2023 21:09:49 · Clave MountPoints2: 20/02/2023 21:09:50 (un segundo después de la primera conexión; POR y GGV) · Subclave `{6ea50e59-...}`: 22/02/2023 01:27:42, igual que la última conexión (LMGD) |
 | **Tamaño y hash** | SYSTEM: ver H-02 · `NTUSER.DAT`: ver H-05 |
@@ -315,7 +337,8 @@ Un hash cambia por completo si cambia un solo bit de la imagen. Que solo falle u
 |---|---|
 | **Pregunta** | P4 |
 | **Encontrado por** | Todos |
-| **Ruta** | `vol_vol3/Users/Richard/AppData/Roaming/Microsoft/Windows/Recent/Mantemento (E).lnk` |
+| **Ruta en Autopsy** | `vol_vol3/Users/Richard/AppData/Roaming/Microsoft/Windows/Recent/Mantemento (E).lnk` |
+| **Ruta en Windows** | `C:\Users\Richard\AppData\Roaming\Microsoft\Windows\Recent\Mantemento (E).lnk` |
 | **Contenido** | Acceso directo a `E:\`. Su nombre da la **etiqueta del USB: "Mantemento"**. Se creó 24 s después de la última conexión. |
 | **Fechas** | M, A, C y B: 22/02/2023 01:28:06 CET |
 | **Tamaño** | 394 bytes |
@@ -335,7 +358,8 @@ Un hash cambia por completo si cambia un solo bit de la imagen. Que solo falle u
 |---|---|
 | **Pregunta** | P4 y P8 |
 | **Encontrado por** | LMGD, POR, NAP |
-| **Ruta** | `vol_vol3/Users/Richard/AppData/Roaming/Microsoft/Windows/Recent/` (accesos directos `.lnk`) y Shell Bags de `vol_vol3/Users/Richard/AppData/Local/Microsoft/Windows/UsrClass.dat` |
+| **Ruta en Autopsy** | `vol_vol3/Users/Richard/AppData/Roaming/Microsoft/Windows/Recent/` (los `.lnk` de la tabla de abajo) y Shell Bags de `vol_vol3/Users/Richard/AppData/Local/Microsoft/Windows/UsrClass.dat` |
+| **Ruta en Windows** | `C:\Users\Richard\AppData\Roaming\Microsoft\Windows\Recent\` y `C:\Users\Richard\AppData\Local\Microsoft\Windows\UsrClass.dat` |
 | **Contenido** | En el USB estaba **`E:\social-query-2.0`**, con `pom.xml` y las carpetas `social-query-model`, `social-query-controller` y `social-query-view`: es el **código del proyecto Social Query**. Richard abrió esas carpetas el **22/02/2023 entre las 01:05:50 y las 01:06:37**, justo antes de enviar el correo de H-31. |
 | **Diferencia de horas** | Las Shell Bags dan 1 h menos porque **Autopsy las enseña en UTC aunque pone CET** (comprobado con la carpeta `C:\Users\Richard`). Corregidas, la carpeta se creó en E: a las 01:04:58 y cuadran con los `.lnk`. **Damos más peso a los `.lnk`.** |
 
@@ -361,7 +385,8 @@ SHA-256 de `social-query-view.lnk`: `443c1319e2ad0e5561d16077df544360ac38d862598
 |---|---|
 | **Pregunta** | P4 y P8 |
 | **Encontrado por** | Todos |
-| **Ruta** | `vol_vol3/Users/Richard/AppData/Roaming/Microsoft/Windows/Recent/social-query.lnk` |
+| **Ruta en Autopsy** | `vol_vol3/Users/Richard/AppData/Roaming/Microsoft/Windows/Recent/social-query.lnk` |
+| **Ruta en Windows** | `C:\Users\Richard\AppData\Roaming\Microsoft\Windows\Recent\social-query.lnk` |
 | **Contenido** | Acceso directo a **`E:\social-query.7z`**, un comprimido del proyecto en el USB. Se abrió con 7-Zip el **22/02/2023 a las 18:05:58** y otra vez a las 18:06:55. Antes, a las 18:04:55, se abre la unidad `E:\` (POR, NAP). Prueba que se **abrió**, no cuándo se creó. |
 | **Fechas** | B 22/02/2023 18:05:58 · M, A y C 22/02/2023 18:06:55 (CET) |
 | **Tamaño** | 247 bytes |
@@ -380,7 +405,7 @@ SHA-256 de `social-query-view.lnk`: `443c1319e2ad0e5561d16077df544360ac38d862598
 
 > **Horario de trabajo supuesto por el grupo:** de lunes a viernes, de 9:00 a 18:00. No consta en la imagen. El 21/02/2023 fue martes y el 22/02/2023, miércoles.
 >
-> **Historial de Opera** (lo usan H-15, H-16, H-17, H-23, H-30, H-34, H-36 y H-38): `vol_vol3/Users/Richard/AppData/Roaming/Opera Software/Opera Stable/History` · 262.144 bytes · M 22/02/2023 22:41:19 · A 22/02/2023 22:55:44 · C 22/02/2023 22:41:19 · B 20/02/2023 19:42:16 · MD5 `b761c8a0804c04cbc45b10cb7186be45` · SHA-256 `88c45210c583fcc148ce26f4224c72cb660454831536c1c619da806326257661` (captura de NAP en H-17).
+> **Historial de Opera** (lo usan H-15, H-16, H-17, H-23, H-34, H-36 y H-38): `vol_vol3/Users/Richard/AppData/Roaming/Opera Software/Opera Stable/History` (en Windows, `C:\Users\Richard\AppData\Roaming\Opera Software\Opera Stable\History`) · 262.144 bytes · M 22/02/2023 22:41:19 · A 22/02/2023 22:55:44 · C 22/02/2023 22:41:19 · B 20/02/2023 19:42:16 · MD5 `b761c8a0804c04cbc45b10cb7186be45` · SHA-256 `88c45210c583fcc148ce26f4224c72cb660454831536c1c619da806326257661` (captura de NAP en H-17).
 
 <a id="h-15"></a>
 ### H-15 · Fútbol en horario de trabajo (21/02)
@@ -389,7 +414,8 @@ SHA-256 de `social-query-view.lnk`: `443c1319e2ad0e5561d16077df544360ac38d862598
 |---|---|
 | **Pregunta** | P5 |
 | **Encontrado por** | Todos |
-| **Ruta** | Historial de Opera (Web History y Web Search de Autopsy) |
+| **Ruta en Autopsy** | `vol_vol3/Users/Richard/AppData/Roaming/Opera Software/Opera Stable/History` (nodos Web History y Web Search) |
+| **Ruta en Windows** | `C:\Users\Richard\AppData\Roaming\Opera Software\Opera Stable\History` |
 | **Contenido** | **Martes 21/02/2023, de 14:11 a 17:57:** búsqueda "barsa" (14:13:47), noticias del Barça en marca.com y sport.es, búsqueda "spider cule" en YouTube (14:29:31) y una lista de entrevistas y vídeos del Barça encadenados toda la tarde. |
 | **Fechas, tamaño y hash** | Los del historial de Opera (arriba) |
 
@@ -407,7 +433,8 @@ SHA-256 de `social-query-view.lnk`: `443c1319e2ad0e5561d16077df544360ac38d862598
 |---|---|
 | **Pregunta** | P5 |
 | **Encontrado por** | GGV |
-| **Ruta** | Historial de Opera (Web History) |
+| **Ruta en Autopsy** | `vol_vol3/Users/Richard/AppData/Roaming/Opera Software/Opera Stable/History` (nodos Web History y Web Search) |
+| **Ruta en Windows** | `C:\Users\Richard\AppData\Roaming\Opera Software\Opera Stable\History` |
 | **Contenido** | **Miércoles 22/02/2023, de 17:26 a 17:31:** noticias del Barça en sport.es (Dembélé, Dybala, Neymar). |
 | **Fechas, tamaño y hash** | Los del historial de Opera |
 
@@ -422,7 +449,8 @@ SHA-256 de `social-query-view.lnk`: `443c1319e2ad0e5561d16077df544360ac38d862598
 |---|---|
 | **Pregunta** | P5 |
 | **Encontrado por** | Todos |
-| **Ruta** | Historial de Opera (Web History y Web Search) |
+| **Ruta en Autopsy** | `vol_vol3/Users/Richard/AppData/Roaming/Opera Software/Opera Stable/History` (nodos Web History y Web Search) |
+| **Ruta en Windows** | `C:\Users\Richard\AppData\Roaming\Opera Software\Opera Stable\History` |
 | **Contenido** | **Miércoles 22/02/2023, de 15:11 a 18:00:** búsquedas "rock songs" (15:11:19) y "rock playlist" (15:11:26) en YouTube y una lista de rock (AC/DC, Nirvana, Bon Jovi, Pink Floyd, Metallica, Oasis, R.E.M....) hasta las 18:00:45. |
 | **Fechas, tamaño y hash** | Los del historial de Opera |
 
@@ -440,7 +468,8 @@ SHA-256 de `social-query-view.lnk`: `443c1319e2ad0e5561d16077df544360ac38d862598
 |---|---|
 | **Pregunta** | P5 |
 | **Encontrado por** | Todos |
-| **Ruta** | Historial de Firefox: `vol_vol3/Users/Richard/AppData/Roaming/Mozilla/Firefox/Profiles/mt13hmmn.default-release/places.sqlite` |
+| **Ruta en Autopsy** | `vol_vol3/Users/Richard/AppData/Roaming/Mozilla/Firefox/Profiles/mt13hmmn.default-release/places.sqlite` (historial de Firefox) |
+| **Ruta en Windows** | `C:\Users\Richard\AppData\Roaming\Mozilla\Firefox\Profiles\mt13hmmn.default-release\places.sqlite` |
 | **Contenido** | **Miércoles 22/02/2023 desde las 15:29:** busca en Google "trabajo basura español download" (15:29:30) y entra en páginas para ver **"Trabajo basura" (Office Space, 1999)** online: rebeldemule.org (15:29:37), cine24h.net (15:29:41) y "[CUEVANA.HD] Ver Trabajo basura" (15:29:44). De 15:39:28 a 15:41:12 usa el reproductor de vídeo de esa web (hqq.to). |
 | **Fechas** | M 22/02/2023 22:55:45 · A 22/02/2023 22:56:08 · C 22/02/2023 22:55:45 · B 20/02/2023 19:51:56 (CET) |
 | **Tamaño** | 5.242.880 bytes |
@@ -460,7 +489,8 @@ SHA-256 de `social-query-view.lnk`: `443c1319e2ad0e5561d16077df544360ac38d862598
 |---|---|
 | **Pregunta** | P5 |
 | **Encontrado por** | LMGD, POR, NAP |
-| **Ruta** | Historial de Edge (Web Downloads): `vol_vol3/Users/Richard/AppData/Local/Microsoft/Edge/User Data/Default/History` |
+| **Ruta en Autopsy** | `vol_vol3/Users/Richard/AppData/Local/Microsoft/Edge/User Data/Default/History` (historial de Edge, nodo Web Downloads) |
+| **Ruta en Windows** | `C:\Users\Richard\AppData\Local\Microsoft\Edge\User Data\Default\History` |
 | **Contenido** | El **22/02/2023 a las 15:34:19** descarga `vlc-3.0.18-win64.exe` (un reproductor de vídeo) en `C:\Users\Richard\Downloads`, desde la web oficial de VideoLAN, con Edge. Antes lo busca en Bing (15:34:08). |
 | **Fechas** | M 22/02/2023 22:55:50 · A 22/02/2023 22:56:39 · C 22/02/2023 22:55:50 · B 20/02/2023 19:33:57 (CET) |
 | **Tamaño** | 229.376 bytes |
@@ -479,7 +509,8 @@ SHA-256 de `social-query-view.lnk`: `443c1319e2ad0e5561d16077df544360ac38d862598
 |---|---|
 | **Pregunta** | P5 |
 | **Encontrado por** | LMGD, NAP |
-| **Ruta** | `vol_vol3/Windows/Prefetch/VLC-3.0.18-WIN64.EXE-5EF154D8.pf` y `vol_vol3/Windows/Prefetch/VLC.EXE-A11F73EE.pf` |
+| **Ruta en Autopsy** | `vol_vol3/Windows/Prefetch/VLC-3.0.18-WIN64.EXE-5EF154D8.pf` y `vol_vol3/Windows/Prefetch/VLC.EXE-A11F73EE.pf` |
+| **Ruta en Windows** | `C:\Windows\Prefetch\VLC-3.0.18-WIN64.EXE-5EF154D8.pf` y `C:\Windows\Prefetch\VLC.EXE-A11F73EE.pf` |
 | **Contenido** | Windows guarda en Prefetch qué programas se ejecutan. El instalador de VLC se ejecutó **una vez, a las 15:34:35** (16 s después de la descarga) y VLC se abrió a las **17:24:57**, todo el 22/02/2023. |
 | **Diferencia de horas** | El BAM pone el instalador a las 17:24:56. El BAM solo guarda la **última** ejecución y el Prefetch dice que el instalador se ejecutó una sola vez: **damos más peso al Prefetch**, que cuadra con la descarga. |
 | **Fechas** | `VLC.EXE-A11F73EE.pf`: M 22/02/2023 17:25:03 · A 22/02/2023 19:23:06 · C 22/02/2023 22:58:21 · B 22/02/2023 17:25:03 (CET) |
@@ -498,7 +529,8 @@ SHA-256 de `social-query-view.lnk`: `443c1319e2ad0e5561d16077df544360ac38d862598
 |---|---|
 | **Pregunta** | P5 (segunda fuente) |
 | **Encontrado por** | LMGD |
-| **Ruta** | `vol_vol3/Windows/System32/sru/SRUDB.dat` |
+| **Ruta en Autopsy** | `vol_vol3/Windows/System32/sru/SRUDB.dat` |
+| **Ruta en Windows** | `C:\Windows\System32\sru\SRUDB.dat` |
 | **Contenido** | Windows apunta cuántos datos usa cada programa. **Firefox** recibió **73,7 MB** en el registro del 22/02 a las 15:55, cuando se ve la película. **Opera** recibió entre 285 y 427 MB por hora la tarde del 21/02 (399,8 MB a las 17:12), cuando se ven los vídeos de fútbol. Es tráfico propio de vídeo. |
 | **Fechas** | M 22/02/2023 22:59:59 CET |
 | **Tamaño** | 5.111.808 bytes |
@@ -515,7 +547,8 @@ SHA-256 de `social-query-view.lnk`: `443c1319e2ad0e5561d16077df544360ac38d862598
 |---|---|
 | **Pregunta** | P5 (resultado negativo) |
 | **Encontrado por** | LMGD |
-| **Ruta** | Vista File Types → Videos de Autopsy (toda la imagen) |
+| **Ruta en Autopsy** | Vista File Types → By MIME Type → Videos (búsqueda en toda la imagen) |
+| **Ruta en Windows** | No aplica: es una búsqueda, no un fichero |
 | **Contenido** | Solo hay vídeos de Windows y de programas. **Ninguno en la carpeta de Richard**: la película se vio por internet, no se descargó. |
 | **Tamaño y hash** | No aplica (es una búsqueda) |
 
@@ -534,7 +567,8 @@ SHA-256 de `social-query-view.lnk`: `443c1319e2ad0e5561d16077df544360ac38d862598
 |---|---|
 | **Pregunta** | P6 |
 | **Encontrado por** | Todos |
-| **Ruta** | Historial de Opera (ver P5) |
+| **Ruta en Autopsy** | `vol_vol3/Users/Richard/AppData/Roaming/Opera Software/Opera Stable/History` (nodos Web History y Web Search) |
+| **Ruta en Windows** | `C:\Users\Richard\AppData\Roaming\Opera Software\Opera Stable\History` |
 | **Contenido** | **22/02/2023, de 01:32 a 01:36:** en **Vueling** busca vuelo de ida y vuelta **Vigo (VGO) → Las Palmas de Gran Canaria (LPA)** con ida el **1/03/2023**, 1 adulto, y mira hoteles en Las Palmas. En **eDreams** compara la misma ruta del **11 al 18/03/2023**. A las **01:36:23** llega a la **pantalla de datos del pasajero** de Vueling. No hay billete, confirmación ni localizador en el equipo (Keyword Search, LMGD y POR). |
 | **Fechas, tamaño y hash** | Los del historial de Opera |
 
@@ -552,7 +586,8 @@ SHA-256 de `social-query-view.lnk`: `443c1319e2ad0e5561d16077df544360ac38d862598
 |---|---|
 | **Pregunta** | P6 (segunda fuente) |
 | **Encontrado por** | LMGD, POR, GGV |
-| **Ruta** | `vol_vol3/Users/Richard/AppData/Roaming/Opera Software/Opera Stable/Sessions/Tabs_13321547579302362` |
+| **Ruta en Autopsy** | `vol_vol3/Users/Richard/AppData/Roaming/Opera Software/Opera Stable/Sessions/Tabs_13321547579302362` |
+| **Ruta en Windows** | `C:\Users\Richard\AppData\Roaming\Opera Software\Opera Stable\Sessions\Tabs_13321547579302362` |
 | **Contenido** | Es el fichero donde Opera guarda las pestañas abiertas. Dentro están las búsquedas de Vueling (VGO → LPA, ida y vuelta, marzo de 2023), la de eDreams (`fa1=VGO`, `fa2=LPA`, 11 y 18/03/2023) y "Booking.com: Hoteles en Las Palmas de Gran Canaria". Es un fichero distinto del historial y dice lo mismo. |
 | **Fechas** | M, C y B 22/02/2023 14:52:59 · A 22/02/2023 14:55:46 (CET) |
 | **Tamaño** | 788.692 bytes |
@@ -571,7 +606,8 @@ SHA-256 de `social-query-view.lnk`: `443c1319e2ad0e5561d16077df544360ac38d862598
 |---|---|
 | **Pregunta** | P6 (y contexto de su salida) |
 | **Encontrado por** | NAP, GGV |
-| **Ruta** | `vol_vol3/Users/Richard/AppData/Roaming/Thunderbird/Profiles/tvtlv94f.default-release/ImapMail/imap.gmail.com/[Gmail].sbd/Enviados` (y su copia en `Todos`) |
+| **Ruta en Autopsy** | `vol_vol3/Users/Richard/AppData/Roaming/Thunderbird/Profiles/tvtlv94f.default-release/ImapMail/imap.gmail.com/[Gmail].sbd/Enviados` (y su copia en `vol_vol3/Users/Richard/AppData/Roaming/Thunderbird/Profiles/tvtlv94f.default-release/ImapMail/imap.gmail.com/[Gmail].sbd/Todos`) |
+| **Ruta en Windows** | `C:\Users\Richard\AppData\Roaming\Thunderbird\Profiles\tvtlv94f.default-release\ImapMail\imap.gmail.com\[Gmail].sbd\Enviados` (y `C:\Users\Richard\AppData\Roaming\Thunderbird\Profiles\tvtlv94f.default-release\ImapMail\imap.gmail.com\[Gmail].sbd\Todos`) |
 | **Contenido** | Dos correos de Richard a conocidos (sus direcciones están difuminadas: son terceros ajenos al encargo). **22/02/2023 01:40:** dice que se va de la empresa, que le han hecho "una oferta de esas que no se pueden rechazar" y que primero se tomará unas vacaciones. **22/02/2023 15:25:57:** cuenta que **acaba de decirle a su jefe que se iba** y que tuvieron una fuerte discusión, y que se irá unos días de vacaciones. **No dicen el destino.** |
 | **Fechas** | Buzón Enviados: B 20/02/2023 20:53:13 · M 22/02/2023 15:26:00 · A 22/02/2023 15:26:18 (CET) |
 | **Tamaño** | 147.483 bytes (buzón Enviados) |
@@ -593,7 +629,8 @@ SHA-256 de `social-query-view.lnk`: `443c1319e2ad0e5561d16077df544360ac38d862598
 |---|---|
 | **Pregunta** | P7 |
 | **Encontrado por** | Todos |
-| **Ruta** | `vol_vol3/Users/Richard/NTUSER.DAT` → `Software\Microsoft\Windows\CurrentVersion\Run` |
+| **Ruta en Autopsy** | `vol_vol3/Users/Richard/NTUSER.DAT` → clave `Software\Microsoft\Windows\CurrentVersion\Run` |
+| **Ruta en Windows** | `C:\Users\Richard\NTUSER.DAT` → `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` |
 | **Contenido** | Valor **"Opera Stable" = `C:\Users\Richard\AppData\Local\Programs\Opera\launcher.exe`**. Todo lo que hay en esta clave se abre solo al entrar en la sesión. Las otras dos entradas son OneDrive (no es navegador) y Edge (es de Microsoft, no cuenta). No hay nada de Firefox. |
 | **Fechas** | Última escritura de la clave: 20/02/2023 20:40:49 CET. Es la fecha de la clave entera (tiene tres valores), no solo la de Opera. |
 | **Tamaño y hash** | `NTUSER.DAT`: ver H-05 |
@@ -612,7 +649,8 @@ SHA-256 de `social-query-view.lnk`: `443c1319e2ad0e5561d16077df544360ac38d862598
 |---|---|
 | **Pregunta** | P7 (comprobación) |
 | **Encontrado por** | Todos |
-| **Ruta** | `vol_vol3/Users/Richard/NTUSER.DAT` → `...\Explorer\StartupApproved\Run` y `...\CurrentVersion\RunOnce`; carpeta `vol_vol3/Users/Richard/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Startup` |
+| **Ruta en Autopsy** | `vol_vol3/Users/Richard/NTUSER.DAT` → claves `Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run` y `Software\Microsoft\Windows\CurrentVersion\RunOnce`; carpeta `vol_vol3/Users/Richard/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Startup` |
+| **Ruta en Windows** | `C:\Users\Richard\NTUSER.DAT` → `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run` y `HKCU\Software\Microsoft\Windows\CurrentVersion\RunOnce`; carpeta `C:\Users\Richard\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup` |
 | **Contenido** | `StartupApproved\Run` está **vacía**: nadie desactivó Opera desde el Administrador de tareas, así que la entrada **está activa**. `RunOnce` también está vacía (GGV). La carpeta Startup solo tiene `desktop.ini` (LMGD). |
 | **Fechas** | StartupApproved\Run: 22/02/2023 20:53:59 CET · RunOnce: 22/02/2023 00:46:28 CET |
 | **Tamaño y hash** | No aplica |
@@ -631,7 +669,8 @@ SHA-256 de `social-query-view.lnk`: `443c1319e2ad0e5561d16077df544360ac38d862598
 |---|---|
 | **Pregunta** | P7 (segunda fuente) |
 | **Encontrado por** | POR, NAP, GGV |
-| **Ruta** | `vol_vol3/Windows/Prefetch/LAUNCHER.EXE-03CB09B4.pf` y `vol_vol3/Windows/Prefetch/OPERA.EXE-58AB7365.pf` (Run Programs de Autopsy) |
+| **Ruta en Autopsy** | `vol_vol3/Windows/Prefetch/LAUNCHER.EXE-03CB09B4.pf` y `vol_vol3/Windows/Prefetch/OPERA.EXE-58AB7365.pf` (nodo Run Programs) |
+| **Ruta en Windows** | `C:\Windows\Prefetch\LAUNCHER.EXE-03CB09B4.pf` y `C:\Windows\Prefetch\OPERA.EXE-58AB7365.pf` |
 | **Contenido** | El lanzador de Opera (`LAUNCHER.EXE`, en `\Users\Richard\AppData\Local\Programs\Opera`) se ejecutó **20 veces**, en todas las sesiones del 22/02 (POR, GGV). NAP comparó los inicios de sesión de H-07 con Prefetch: Opera arranca **entre 14 y 38 s después de varios inicios de sesión** (por ejemplo, inicio 21/02 14:10:27 → Opera 14:11:04). Cuadra con que se abriera solo. |
 | **Fechas** | `OPERA.EXE-58AB7365.pf`: B 20/02/2023 19:42:57 · M 22/02/2023 14:53:12 (CET) |
 | **Tamaño y hash** | `OPERA.EXE-58AB7365.pf`: 90.180 bytes · MD5 `098b0b1d537daec9894456f9d067cea9` |
@@ -647,7 +686,7 @@ SHA-256 de `social-query-view.lnk`: `443c1319e2ad0e5561d16077df544360ac38d862598
 
 ## P8 · Envío de información de la empresa
 
-> Los correos están en **Thunderbird**, en `vol_vol3/Users/Richard/AppData/Roaming/Thunderbird/Profiles/tvtlv94f.default-release/ImapMail/imap.gmail.com/`. La cuenta de Richard es **proba1.seguridade@gmail.com**, una cuenta **personal** de Gmail (firma "Richard Eduardo Warner"). La otra persona es **"Tom", proba2.seguridade@gmail.com**, que actúa como comprador. Horas de los correos: Date Received, en CET.
+> Los correos están en **Thunderbird**, en `vol_vol3/Users/Richard/AppData/Roaming/Thunderbird/Profiles/tvtlv94f.default-release/ImapMail/imap.gmail.com/` (en Windows, `C:\Users\Richard\AppData\Roaming\Thunderbird\Profiles\tvtlv94f.default-release\ImapMail\imap.gmail.com\`). La cuenta de Richard es **proba1.seguridade@gmail.com**, una cuenta **personal** de Gmail (firma "Richard Eduardo Warner"). La otra persona es **"Tom", proba2.seguridade@gmail.com**, que actúa como comprador. Horas de los correos: Date Received, en CET.
 >
 > **Buzones:**
 >
@@ -666,7 +705,8 @@ SHA-256 de `social-query-view.lnk`: `443c1319e2ad0e5561d16077df544360ac38d862598
 |---|---|
 | **Pregunta** | P8 |
 | **Encontrado por** | LMGD, NAP, GGV |
-| **Ruta** | `.../imap.gmail.com/[Gmail].sbd/Enviados`, `Todos` e `INBOX` |
+| **Ruta en Autopsy** | `vol_vol3/Users/Richard/AppData/Roaming/Thunderbird/Profiles/tvtlv94f.default-release/ImapMail/imap.gmail.com/[Gmail].sbd/Enviados`, `vol_vol3/Users/Richard/AppData/Roaming/Thunderbird/Profiles/tvtlv94f.default-release/ImapMail/imap.gmail.com/[Gmail].sbd/Todos` y `vol_vol3/Users/Richard/AppData/Roaming/Thunderbird/Profiles/tvtlv94f.default-release/ImapMail/imap.gmail.com/INBOX` |
+| **Ruta en Windows** | `C:\Users\Richard\AppData\Roaming\Thunderbird\Profiles\tvtlv94f.default-release\ImapMail\imap.gmail.com\[Gmail].sbd\Enviados`, `C:\Users\Richard\AppData\Roaming\Thunderbird\Profiles\tvtlv94f.default-release\ImapMail\imap.gmail.com\[Gmail].sbd\Todos` y `C:\Users\Richard\AppData\Roaming\Thunderbird\Profiles\tvtlv94f.default-release\ImapMail\imap.gmail.com\INBOX` |
 | **Contenido** | **Lunes 20/02/2023.** **20:53:11**, Richard → Tom, "Sobre lo que hablamos el otro día": pide una subida de sueldo para irse con ellos y que "la operación que acordamos" sea compensada (cifras difuminadas). **21:05:16**, Tom: acepta la subida, pero "lo de la operación" depende de lo que Richard pueda ofrecer. **21:16:49**, Richard: mirará lo que puede hacer. |
 | **Fechas, tamaño y hash** | Los de los buzones (tabla de arriba) |
 
@@ -683,7 +723,8 @@ SHA-256 de `social-query-view.lnk`: `443c1319e2ad0e5561d16077df544360ac38d862598
 |---|---|
 | **Pregunta** | P8 |
 | **Encontrado por** | LMGD, NAP, GGV |
-| **Ruta** | `.../[Gmail].sbd/Enviados` (correo de Richard) e `.../INBOX` (respuesta de Tom) |
+| **Ruta en Autopsy** | `vol_vol3/Users/Richard/AppData/Roaming/Thunderbird/Profiles/tvtlv94f.default-release/ImapMail/imap.gmail.com/[Gmail].sbd/Enviados` (correo de Richard) y `vol_vol3/Users/Richard/AppData/Roaming/Thunderbird/Profiles/tvtlv94f.default-release/ImapMail/imap.gmail.com/INBOX` (respuesta de Tom) |
+| **Ruta en Windows** | `C:\Users\Richard\AppData\Roaming\Thunderbird\Profiles\tvtlv94f.default-release\ImapMail\imap.gmail.com\[Gmail].sbd\Enviados` y `C:\Users\Richard\AppData\Roaming\Thunderbird\Profiles\tvtlv94f.default-release\ImapMail\imap.gmail.com\INBOX` |
 | **Contenido** | **22/02/2023 00:58:55**, Richard → Tom, "Cambios": "Quizá te pueda enviar una muestra y ya me dices cuánto ofreces", pide "el dinero en mi cuenta mañana y el contrato listo para firmar" y dice "Tengo que irme de esta empresa cuanto antes". **01:01:19**, Tom: "tú envía muestra que tendremos todo preparado". |
 | **Fechas, tamaño y hash** | Los de los buzones |
 
@@ -700,7 +741,8 @@ SHA-256 de `social-query-view.lnk`: `443c1319e2ad0e5561d16077df544360ac38d862598
 |---|---|
 | **Pregunta** | P8 |
 | **Encontrado por** | Todos |
-| **Ruta** | `.../[Gmail].sbd/Todos` → correo "Re: Cambios" y sus adjuntos (en Autopsy, ficheros derivados `.../[Gmail].sbd/Todos/pom.xml`) |
+| **Ruta en Autopsy** | `vol_vol3/Users/Richard/AppData/Roaming/Thunderbird/Profiles/tvtlv94f.default-release/ImapMail/imap.gmail.com/[Gmail].sbd/Todos` → correo "Re: Cambios" y sus 4 adjuntos (ficheros derivados `vol_vol3/Users/Richard/AppData/Roaming/Thunderbird/Profiles/tvtlv94f.default-release/ImapMail/imap.gmail.com/[Gmail].sbd/Todos/pom.xml`) |
+| **Ruta en Windows** | `C:\Users\Richard\AppData\Roaming\Thunderbird\Profiles\tvtlv94f.default-release\ImapMail\imap.gmail.com\[Gmail].sbd\Todos` (los adjuntos van dentro del buzón, no son ficheros sueltos en Windows) |
 | **Contenido** | **22/02/2023 a las 01:06:44**, Richard → Tom, "Re: Cambios" ("Ahí tienes"), con **4 adjuntos `pom.xml`**: los ficheros que describen los 4 módulos del proyecto **Social Query 2.0** de la empresa (proyecto padre, model, controller y view). En `Enviados` Autopsy no muestra los adjuntos; en `Todos` sí. POR los sacó también a mano del mensaje y dan **los mismos hashes**. |
 | **Fechas** | Hora del correo: 22/02/2023 01:06:44 CET. Los adjuntos no tienen MACB propio (salen del buzón). Buzón `Todos`: ver tabla de arriba |
 
@@ -725,7 +767,8 @@ SHA-256 de `social-query-view.lnk`: `443c1319e2ad0e5561d16077df544360ac38d862598
 |---|---|
 | **Pregunta** | P8 (une P4 y P8) |
 | **Encontrado por** | LMGD |
-| **Ruta** | `vol_vol3/Users/Richard/AppData/Roaming/Thunderbird/Profiles/tvtlv94f.default-release/prefs.js` |
+| **Ruta en Autopsy** | `vol_vol3/Users/Richard/AppData/Roaming/Thunderbird/Profiles/tvtlv94f.default-release/prefs.js` |
+| **Ruta en Windows** | `C:\Users\Richard\AppData\Roaming\Thunderbird\Profiles\tvtlv94f.default-release\prefs.js` |
 | **Contenido** | Es la configuración de Thunderbird. La línea `mail.compose.attach.dir = E:\social-query-2.0\social-query-2.0\social-query-view` dice que **la última carpeta desde la que se adjuntaron ficheros es la del USB**. Cuadra con H-13: `social-query-view.lnk` se crea a las 01:06:37, 7 s antes del correo. |
 | **Fechas** | M y B 22/02/2023 22:49:56 CET |
 | **Hash** | MD5 `17942904861219d6b95734dbd0839d58` |
@@ -742,7 +785,8 @@ SHA-256 de `social-query-view.lnk`: `443c1319e2ad0e5561d16077df544360ac38d862598
 |---|---|
 | **Pregunta** | P8 |
 | **Encontrado por** | LMGD, POR, NAP |
-| **Ruta** | `.../imap.gmail.com/INBOX` (correo recibido de Tom) |
+| **Ruta en Autopsy** | `vol_vol3/Users/Richard/AppData/Roaming/Thunderbird/Profiles/tvtlv94f.default-release/ImapMail/imap.gmail.com/INBOX` (correo recibido de Tom) |
+| **Ruta en Windows** | `C:\Users\Richard\AppData\Roaming\Thunderbird\Profiles\tvtlv94f.default-release\ImapMail\imap.gmail.com\INBOX` |
 | **Contenido** | **22/02/2023 a las 01:22:41**, Tom → Richard: si está completo, le pueden pagar **hasta 100K**; no por transferencia ("cantaría demasiado") sino **en bitcoin**, "en cuanto nos pases el enlace con todo el código". |
 | **Fechas, tamaño y hash** | Los del buzón `INBOX` (tabla de arriba) |
 
@@ -759,7 +803,8 @@ SHA-256 de `social-query-view.lnk`: `443c1319e2ad0e5561d16077df544360ac38d862598
 |---|---|
 | **Pregunta** | P8 (segunda fuente) |
 | **Encontrado por** | LMGD, NAP |
-| **Ruta** | Historial de Opera y autorrelleno de Opera (`vol_vol3/Users/Richard/AppData/Roaming/Opera Software/Opera Stable/Web Data`) |
+| **Ruta en Autopsy** | `vol_vol3/Users/Richard/AppData/Roaming/Opera Software/Opera Stable/History` (historial) y `vol_vol3/Users/Richard/AppData/Roaming/Opera Software/Opera Stable/Web Data` (autorrelleno) |
+| **Ruta en Windows** | `C:\Users\Richard\AppData\Roaming\Opera Software\Opera Stable\History` y `C:\Users\Richard\AppData\Roaming\Opera Software\Opera Stable\Web Data` |
 | **Contenido** | **22/02/2023 de 01:24:24 a 01:25:00**, dos minutos después de la oferta de Tom: busca "google drive" y entra en Google Drive. En el autorrelleno queda la cuenta usada, **proba1.seguridade@gmail.com**, guardada a las 01:24:47: la misma del correo. |
 | **Fechas, tamaño y hash** | Historial de Opera: ver P5. Autorrelleno: entrada creada el 22/02/2023 01:24:47 CET |
 
@@ -775,7 +820,8 @@ SHA-256 de `social-query-view.lnk`: `443c1319e2ad0e5561d16077df544360ac38d862598
 |---|---|
 | **Pregunta** | P8 |
 | **Encontrado por** | LMGD |
-| **Ruta** | `vol_vol3/Users/Richard/AppData/Roaming/Opera Software/Opera Stable/Sessions/Session_13321547578074101` |
+| **Ruta en Autopsy** | `vol_vol3/Users/Richard/AppData/Roaming/Opera Software/Opera Stable/Sessions/Session_13321547578074101` |
+| **Ruta en Windows** | `C:\Users\Richard\AppData\Roaming\Opera Software\Opera Stable\Sessions\Session_13321547578074101` |
 | **Contenido** | Opera guardó el texto de la página de Google Drive: **"social-query.7z lo has subido hoy"**. El comprimido del proyecto se subió a Drive el 22/02, antes de las 14:53. |
 | **Fechas** | M 22/02/2023 14:53:37 CET |
 
@@ -790,7 +836,8 @@ SHA-256 de `social-query-view.lnk`: `443c1319e2ad0e5561d16077df544360ac38d862598
 |---|---|
 | **Pregunta** | P8 |
 | **Encontrado por** | LMGD, POR |
-| **Ruta** | Historial de Opera |
+| **Ruta en Autopsy** | `vol_vol3/Users/Richard/AppData/Roaming/Opera Software/Opera Stable/History` (nodos Web History y Web Search) |
+| **Ruta en Windows** | `C:\Users\Richard\AppData\Roaming\Opera Software\Opera Stable\History` |
 | **Contenido** | **22/02/2023 de 15:01:28 a 15:01:49**: abre la ventana de **compartir** de Google Drive. El identificador del fichero es **el mismo** que el del enlace que manda a Tom a las 15:06 (H-37). |
 | **Fechas, tamaño y hash** | Los del historial de Opera |
 
@@ -806,7 +853,8 @@ SHA-256 de `social-query-view.lnk`: `443c1319e2ad0e5561d16077df544360ac38d862598
 |---|---|
 | **Pregunta** | P8 |
 | **Encontrado por** | Todos |
-| **Ruta** | `.../[Gmail].sbd/Enviados` (correos de Richard) e `.../INBOX` (correo de Tom) |
+| **Ruta en Autopsy** | `vol_vol3/Users/Richard/AppData/Roaming/Thunderbird/Profiles/tvtlv94f.default-release/ImapMail/imap.gmail.com/[Gmail].sbd/Enviados` (correos de Richard) y `vol_vol3/Users/Richard/AppData/Roaming/Thunderbird/Profiles/tvtlv94f.default-release/ImapMail/imap.gmail.com/INBOX` (correo de Tom) |
+| **Ruta en Windows** | `C:\Users\Richard\AppData\Roaming\Thunderbird\Profiles\tvtlv94f.default-release\ImapMail\imap.gmail.com\[Gmail].sbd\Enviados` y `C:\Users\Richard\AppData\Roaming\Thunderbird\Profiles\tvtlv94f.default-release\ImapMail\imap.gmail.com\INBOX` |
 | **Contenido** | Todo el 22/02/2023, **en horario de trabajo**. **15:06:09**, Richard → Tom, "material": le manda el **enlace a un fichero de Google Drive protegido con contraseña** y una dirección bitcoin; le dará la contraseña cuando le pague. **15:08:59**, Tom: "Hecho. Si todo está bien, por favor envía la contraseña". **15:10:23**, Richard **le envía la contraseña**. |
 | **Fechas, tamaño y hash** | Los de los buzones |
 
@@ -824,7 +872,8 @@ SHA-256 de `social-query-view.lnk`: `443c1319e2ad0e5561d16077df544360ac38d862598
 |---|---|
 | **Pregunta** | P8 (segunda fuente) |
 | **Encontrado por** | LMGD, NAP, GGV |
-| **Ruta** | Historial de Opera (Web Search y Web History) |
+| **Ruta en Autopsy** | `vol_vol3/Users/Richard/AppData/Roaming/Opera Software/Opera Stable/History` (nodos Web History y Web Search) |
+| **Ruta en Windows** | `C:\Users\Richard\AppData\Roaming\Opera Software\Opera Stable\History` |
 | **Contenido** | Busca "bitcoin wallet" y "bitcoin wallet btc direct" el 22/02/2023 a las **01:30:01-01:30:12** (8 minutos después de la oferta de Tom) y otra vez a las **14:59:03**. A las **14:59:06** entra en btcdirect.eu, "Crear cuenta bitcoin". Es 7 minutos antes de mandar el enlace con la dirección bitcoin. |
 | **Fechas, tamaño y hash** | Los del historial de Opera |
 
